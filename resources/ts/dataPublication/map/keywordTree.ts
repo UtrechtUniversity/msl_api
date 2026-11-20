@@ -5,9 +5,9 @@ import {
 import "jstree";
 import type { FacetItem, Facets } from "../../types/map/sharedBetweenComponents";
 import type {
-    KeywordFilters,
-    TreeKeywordAddInfo,
-} from "../../types/map/keywordFilters";
+    TextFilters,
+    TreeKeywordInfo,
+} from "../../types/map/textFilters";
 import { omit } from "lodash";
 
 const INTERPRETED = "interpreted" as const;
@@ -104,6 +104,10 @@ const IS_INTERPRETED_FILTER_ENABLED =
 // The filtering works the same for any keyword, since original is a subtree of interpreted.
 // Also, the main tree is the interpreted one,
 // and we might want to get rid of the original one sooner or later.
+
+/**
+ *In this component, we create the keyword tree and add needed functionality for the corresponding tab of sidebar.
+ */
 export class KeywordTree {
     private facets: Facets = {};
     private treeOptions = { interpreted: {}, original: {} };
@@ -121,26 +125,26 @@ export class KeywordTree {
         $("#hide_empty_terms");
     private suppressChangeEvents: boolean = false;
     private searchFilters: JQuery<HTMLInputElement> = $("#search-filters");
-
-    private onKeywordFilterAdd: (
-        filter: TreeKeywordAddInfo,
+    private onTreeKeywordFilterAdd: (
+        filter: TreeKeywordInfo,
     ) => Promise<void> | void = throwWhenCallBackNotInitialized;
-    private onKeywordFilterRemove: (opts: {
+    private onTreeKeywordFilterRemove: (opts: {
         id: string;
     }) => Promise<void> | void = throwWhenCallBackNotInitialized;
     private onTreeToggle: (e: JQuery.ClickEvent) => Promise<boolean> | void =
         throwWhenCallBackNotInitialized;
+
     public setHandlerfn({
         onTreeKeywordFilterAdd: onKeywordFilterAdd,
         onTreeKeywordFilterRemove: onKeywordFilterRemove,
         onTreeToggle: onTreeToggle,
     }: {
-        onTreeKeywordFilterAdd: (opts: TreeKeywordAddInfo) => Promise<void>;
+        onTreeKeywordFilterAdd: (opts: TreeKeywordInfo) => Promise<void>;
         onTreeKeywordFilterRemove: (opts: { id: string }) => Promise<void>;
         onTreeToggle: (e: JQuery.ClickEvent) => Promise<boolean>;
     }) {
-        this.onKeywordFilterAdd = onKeywordFilterAdd;
-        this.onKeywordFilterRemove = onKeywordFilterRemove;
+        this.onTreeKeywordFilterAdd = onKeywordFilterAdd;
+        this.onTreeKeywordFilterRemove = onKeywordFilterRemove;
         this.onTreeToggle = onTreeToggle;
     }
 
@@ -186,8 +190,8 @@ export class KeywordTree {
                     : self.originalTree.jstree("search", searchString);
             });
 
-            self.attachToggleToAnotherTreeListener(INTERPRETED);
-            self.attachToggleToAnotherTreeListener(ORIGINAL);
+            self.attachToggleToTreeListener(INTERPRETED);
+            self.attachToggleToTreeListener(ORIGINAL);
 
             $("#expand_all").on("click", function () {
                 self.interpretedToggle.is(":checked")
@@ -213,6 +217,9 @@ export class KeywordTree {
             type === INTERPRETED
                 ? this.treeOptions.interpreted
                 : this.treeOptions.original;
+
+        const self = this;
+
         tree.jstree({
             ...options,
             state: {
@@ -228,38 +235,38 @@ export class KeywordTree {
         }).on("state_ready.jstree", async () => {
             tree.on(
                 "check_node.jstree uncheck_node.jstree",
-                await this.handleFilterChange(),
+                async (e: JQuery.Event, data: JsTreeCheckEventData) =>
+                    self.handleFilterUpdate(e, data),
             );
         });
     }
 
-    private async handleFilterChange(): Promise<
-        (e: JQuery.Event, data: JsTreeCheckEventData) => void
-    > {
-        return async (e: JQuery.Event, data: JsTreeCheckEventData) => {
-            if (this.suppressChangeEvents) return;
-            if (data.node.original.extra.type == "filter") {
-                const name = data.node.original.extra.filterName;
-                const value = data.node.original.extra.filterValue;
-                const displayName = data.node.original.originalText;
-                if (e.type == "check_node") {
-                    await this.onKeywordFilterAdd({
-                        name,
-                        value,
-                        displayName,
-                    });
+    private async handleFilterUpdate(
+        e: JQuery.Event,
+        data: JsTreeCheckEventData,
+    ): Promise<void> {
+        if (this.suppressChangeEvents) return;
+        if (data.node.original.extra.type == "filter") {
+            const name = data.node.original.extra.filterName;
+            const value = data.node.original.extra.filterValue;
+            const displayName = data.node.original.originalText;
+            if (e.type == "check_node") {
+                await this.onTreeKeywordFilterAdd({
+                    name,
+                    value,
+                    displayName,
+                });
 
-                    this.clearSearchFiltersAfterSelection(data.instance);
-                } else if (e.type == "uncheck_node") {
-                    await this.onKeywordFilterRemove({
-                        id: getIdForTreeKeyword({ name, value }),
-                    });
-                }
+                this.clearSearchTreeField(data.instance);
+            } else if (e.type == "uncheck_node") {
+                await this.onTreeKeywordFilterRemove({
+                    id: getIdForTreeKeyword({ name, value }),
+                });
             }
-        };
+        }
     }
 
-    public updateTrees(facets: Facets, activeFilters: KeywordFilters) {
+    public updateTrees(facets: Facets, activeFilters: TextFilters) {
         this.facets = facets;
         this.updateTree(this.dataOriginal, ORIGINAL, activeFilters);
         this.updateTree(this.dataInterpreted, INTERPRETED, activeFilters);
@@ -280,7 +287,7 @@ export class KeywordTree {
     private updateTree(
         nodes: (TreeNode | TreeSubNode)[],
         treeType: Original | Interpreted,
-        activeFilters: KeywordFilters,
+        activeFilters: TextFilters,
         { disableByDefault }: { disableByDefault: boolean } = {
             disableByDefault: false,
         },
@@ -387,7 +394,7 @@ export class KeywordTree {
     }
 
     //B. Toggle between trees
-    private attachToggleToAnotherTreeListener(type: Interpreted | Original) {
+    private attachToggleToTreeListener(type: Interpreted | Original) {
         const self = this;
         const toggle =
             type === INTERPRETED ? self.interpretedToggle : self.originalToggle;
@@ -551,7 +558,10 @@ export class KeywordTree {
         this.interpretedTree.show();
         this.originalTree.hide();
     }
-    private clearSearchFiltersAfterSelection(tree: JSTree) {
+    /**
+     * Clears the search bar used to find a specific keyword in the tree.
+     */
+    private clearSearchTreeField(tree: JSTree) {
         // we have to make sure that opened nodes remain open,
         // after clear_search closes all nodes
         const openNodes = tree
@@ -625,12 +635,9 @@ function createSubNode({
     };
 }
 
-function throwForReadingJson(response: Response, name: string): void {
-    if (!response.ok) throw new Error(`Could not read ${name} json file .`);
-}
 async function getJson(name: "interpreted" | "original") {
     const jsonResponse = await fetch(`/${name}.json`);
-    throwForReadingJson(jsonResponse, name);
+    if (!jsonResponse.ok) throw new Error(`Could not read ${name} json file .`);
     return jsonResponse.json();
 }
 

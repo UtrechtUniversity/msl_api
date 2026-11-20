@@ -1,7 +1,7 @@
 import { getElementByIdOrThrow } from "../../assertions";
 import type { MapController } from "./mapController";
 
-export class SearchTextField {
+export class FreeTextSearchQueryField {
     mapController: MapController;
     constructor(mapController: MapController) {
         this.mapController = mapController;
@@ -18,7 +18,7 @@ export class SearchTextField {
             const inputField = getElementByIdOrThrow(
                 "search-text",
             ) as HTMLInputElement;
-            await self.mapController.handleSearchTextAdd({
+            await self.mapController.handleFreeTextSearchQueryAdd({
                 value: inputField.value,
             });
             inputField.value = "";
