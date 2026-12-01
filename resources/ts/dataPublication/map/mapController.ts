@@ -11,7 +11,7 @@ import { Pagination } from "./pagination";
 import { cloneDeep } from "lodash";
 import { ResultsMetadata } from "./resultsMetadata";
 import { getIdForTreeKeyword, KeywordTree } from "./keywordTree";
-import { SearchTextField } from "./searchTextField";
+import { FreeTextSearchQueryField } from "./freeTextSearchQueryField";
 import { ActiveTextFilters } from "./activeTextFilters";
 import { StartScreen } from "./startScreen";
 import { getElementByIdOrThrow } from "../../assertions";
@@ -507,7 +507,7 @@ export class MapController {
 
 const mapController = new MapController();
 await mapController.init();
-const searchTextField = new SearchTextField(mapController);
+const searchTextField = new FreeTextSearchQueryField(mapController);
 
 function createIdForFreeTextSearchQuery() {
     const id = "freeText" + "_" + crypto.randomUUID();

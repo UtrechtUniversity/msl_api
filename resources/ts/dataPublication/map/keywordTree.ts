@@ -125,11 +125,10 @@ export class KeywordTree {
         $("#hide_empty_terms");
     private suppressChangeEvents: boolean = false;
     private searchFilters: JQuery<HTMLInputElement> = $("#search-filters");
-    //todo change the naming
-    private onKeywordFilterAdd: (
+    private onTreeKeywordFilterAdd: (
         filter: TreeKeywordInfo,
     ) => Promise<void> | void = throwWhenCallBackNotInitialized;
-    private onKeywordFilterRemove: (opts: {
+    private onTreeKeywordFilterRemove: (opts: {
         id: string;
     }) => Promise<void> | void = throwWhenCallBackNotInitialized;
     private onTreeToggle: (e: JQuery.ClickEvent) => Promise<boolean> | void =
@@ -144,8 +143,8 @@ export class KeywordTree {
         onTreeKeywordFilterRemove: (opts: { id: string }) => Promise<void>;
         onTreeToggle: (e: JQuery.ClickEvent) => Promise<boolean>;
     }) {
-        this.onKeywordFilterAdd = onKeywordFilterAdd;
-        this.onKeywordFilterRemove = onKeywordFilterRemove;
+        this.onTreeKeywordFilterAdd = onKeywordFilterAdd;
+        this.onTreeKeywordFilterRemove = onKeywordFilterRemove;
         this.onTreeToggle = onTreeToggle;
     }
 
@@ -248,7 +247,7 @@ export class KeywordTree {
                 const value = data.node.original.extra.filterValue;
                 const displayName = data.node.original.originalText;
                 if (e.type == "check_node") {
-                    await this.onKeywordFilterAdd({
+                    await this.onTreeKeywordFilterAdd({
                         name,
                         value,
                         displayName,
@@ -256,7 +255,7 @@ export class KeywordTree {
 
                     this.clearSearchFiltersAfterSelection(data.instance);
                 } else if (e.type == "uncheck_node") {
-                    await this.onKeywordFilterRemove({
+                    await this.onTreeKeywordFilterRemove({
                         id: getIdForTreeKeyword({ name, value }),
                     });
                 }
