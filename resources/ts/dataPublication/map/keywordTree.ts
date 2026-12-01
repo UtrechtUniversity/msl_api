@@ -558,7 +558,7 @@ export class KeywordTree {
         this.interpretedTree.show();
         this.originalTree.hide();
     }
-    // todo think about renaming and remove after selection
+    // todo think about renaming, remove after selection ?
     // todo if we could use another function for this, let's do it and have a specific argument
     //todo add a comment
 
