@@ -1,0 +1,7 @@
+@reference "../app.css";
+
+
+
+ .close-filter-icon{
+    @apply size-4 fill-error-600  rounded-full inline
+  }
