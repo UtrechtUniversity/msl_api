@@ -122,7 +122,7 @@ export class MapView {
     }
     // todo remove it if it is not async
     public init() {
-        this.mouseEventHandling();
+        this.attachMouseEventListeners();
     }
 
     public setDrawingEnable(drawingEnabled: boolean) {
@@ -158,8 +158,8 @@ export class MapView {
             );
         });
     }
-    //todo drawDataPublications
-    public async drawResponse(geoList: GeoFeatureDataPublications) {
+
+    public async drawDataPublications(geoList: GeoFeatureDataPublications) {
         for (const [_, resultSetInfo] of Object.entries(
             RESULT_SET_CONFIG,
         ) as Entries<typeof RESULT_SET_CONFIG>) {
@@ -323,7 +323,7 @@ export class MapView {
 
     public drawBoundingBox(): string {
         if (!this.drawingBounds) return "";
-        return this.drawingBoundsInMap();
+        return this.getBoundingBoxAsArray();
     }
 
     // We want to be able to pass information of the publication inside each feature of the geo collection
@@ -356,8 +356,8 @@ export class MapView {
                 this.onFeatureHoverOut({ doi, resultSet });
             });
         };
-    // todo attachMouseEventListeners
-    private mouseEventHandling() {
+
+    private attachMouseEventListeners() {
         let startPoint: LatLng | undefined = undefined;
         let drawing: boolean = false;
 
@@ -442,8 +442,8 @@ export class MapView {
             document.addEventListener("mouseup", onMouseUp);
         });
     }
-    // todo getBoundingBoxAsArray
-    private drawingBoundsInMap() {
+
+    private getBoundingBoxAsArray() {
         assertNotNull(
             this.drawingBounds,
             "Bounds should not have been undefined. This is a bug.",
@@ -598,7 +598,7 @@ function pxToMeterRadius({
     return map.distance(map.unproject(point), map.getCenter());
 }
 
-// todo do we have this in config?
+// We only use this function in the current file.
 function getGeoFeatureResultSetMappingObj<T>(
     factory: () => T,
 ): GeoFeatureResultSetMapping<T> {

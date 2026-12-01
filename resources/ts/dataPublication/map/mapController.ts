@@ -195,7 +195,7 @@ export class MapController {
 
         this.keywordTree.updateTrees(this.facets, keywords);
 
-        this.mapView.drawResponse(this.results);
+        this.mapView.drawDataPublications(this.results);
         this.searchResultsList.populate(this.results, {
             includeIcons: !!this.searchFilters.boundingBox,
         });

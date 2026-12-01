@@ -17,7 +17,6 @@ const NO_FILTER_ELEMENT =
 export class ActiveTextFilters {
     private hasActiveTextFilters = false;
     private removeBin: HTMLElement;
-    //todo add text
     private activeFilterContainer: HTMLElement;
     private onActiveTreeKeywordFilterRemove: (opts: {
         id: string;
@@ -109,7 +108,7 @@ export class ActiveTextFilters {
 
     public removeAllActiveTextFilters() {
         this.hasActiveTextFilters = false;
-        this.resetActiveTextFiltersInUI();
+        this.resetAppliedTextFilterContainer();
     }
     // todo use directly code from method
     public removeActiveTextFilter({ id }: { id: string }): void {
@@ -126,8 +125,8 @@ export class ActiveTextFilters {
 
         return { displayNameForUI: opts.displayName };
     }
-    // todo change name to resetAppliedTextFilterContainer
-    private resetActiveTextFiltersInUI() {
+
+    private resetAppliedTextFilterContainer() {
         this.removeBin.hidden = true;
         this.activeFilterContainer.innerHTML = NO_FILTER_ELEMENT;
     }

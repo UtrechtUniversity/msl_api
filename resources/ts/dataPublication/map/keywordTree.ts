@@ -190,9 +190,9 @@ export class KeywordTree {
                     ? self.interpretedTree.jstree("search", searchString)
                     : self.originalTree.jstree("search", searchString);
             });
-            // todo remove another
-            self.attachToggleToAnotherTreeListener(INTERPRETED);
-            self.attachToggleToAnotherTreeListener(ORIGINAL);
+
+            self.attachToggleToTreeListener(INTERPRETED);
+            self.attachToggleToTreeListener(ORIGINAL);
 
             $("#expand_all").on("click", function () {
                 self.interpretedToggle.is(":checked")
@@ -392,7 +392,7 @@ export class KeywordTree {
     }
 
     //B. Toggle between trees
-    private attachToggleToAnotherTreeListener(type: Interpreted | Original) {
+    private attachToggleToTreeListener(type: Interpreted | Original) {
         const self = this;
         const toggle =
             type === INTERPRETED ? self.interpretedToggle : self.originalToggle;
