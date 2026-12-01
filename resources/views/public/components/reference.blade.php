@@ -12,11 +12,12 @@ Input
 --}}
 
 @php
+    $relatedId = $relatedidentifier->msl_related_identifier;
     $relatedIdType = $relatedidentifier->msl_related_identifier_type;
-    $normalizedRelatedId = App\Enums\Schemes\IdSchemes\RelatedIdScheme::tryFromScheme(
-        $relatedIdType,
-    )->getNormalizedValue($relatedidentifier->msl_related_identifier);
-
+    $relatedIdScheme = App\Enums\Schemes\IdSchemes\RelatedIdScheme::tryFromScheme($relatedIdType);
+    // If there is no correspondence to the type and our list of schemes, we don't want to trouble the user with it.
+    // This is something we have to handle in the backend.
+    $normalizedRelatedId = $relatedIdScheme !== null ? $relatedIdScheme->getNormalizedValue($relatedId) : $relatedId;
 @endphp
 @include('public.components.list-views.table-list', [
     'entries' => [
