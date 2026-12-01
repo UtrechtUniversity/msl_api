@@ -26,4 +26,5 @@ Input
         'Relation Type' => $relatedidentifier->msl_related_identifier_relation_type,
     ],
     'withKeys' => true,
+    'wordBreakContent' => true,
 ])
