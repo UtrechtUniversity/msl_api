@@ -2409,7 +2409,7 @@ This endpoint gives access to all data-publications available that are marked as
                 "rock and melt physics",
                 "analogue modelling of geologic processes",
                 "microscopy and tomography",
-                "geo-energy test beds",
+                "field-scale laboratories",
                 "geochemistry"
             ]
         }
@@ -3565,7 +3565,7 @@ This endpoint gives access to all facilities available that are marked as belong
             "title": "Applied Geoscience Hydrogen and CO2 Laboratory",
             "portalLink": "http://localhost:8000/lab/6974ce5ac660610b44d9b9fed0ff9548",
             "organisation": "University of Edinburgh (UEDIN)",
-            "domain": "Geo-energy test beds",
+            "domain": "Field-scale laboratories",
             "descriptions": [
                 {
                     "description": "The Applied Geoscience Laboratory for Sustainable Energy has a suite of coupled thermal-hydro-mechanical-chemical experimental equipment for research into the secure and sustainable utilisation of the subsurface for low-carbon energy applications.",
