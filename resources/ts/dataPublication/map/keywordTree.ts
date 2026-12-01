@@ -217,6 +217,9 @@ export class KeywordTree {
             type === INTERPRETED
                 ? this.treeOptions.interpreted
                 : this.treeOptions.original;
+
+        const self = this;
+
         tree.jstree({
             ...options,
             state: {
@@ -232,35 +235,35 @@ export class KeywordTree {
         }).on("state_ready.jstree", async () => {
             tree.on(
                 "check_node.jstree uncheck_node.jstree",
-                await this.handleFilterChange(),
+                async (e: JQuery.Event, data: JsTreeCheckEventData) =>
+                    self.handleFilterUpdate(e, data),
             );
         });
     }
-    // todo think about renaming
-    private async handleFilterChange(): Promise<
-        (e: JQuery.Event, data: JsTreeCheckEventData) => void
-    > {
-        return async (e: JQuery.Event, data: JsTreeCheckEventData) => {
-            if (this.suppressChangeEvents) return;
-            if (data.node.original.extra.type == "filter") {
-                const name = data.node.original.extra.filterName;
-                const value = data.node.original.extra.filterValue;
-                const displayName = data.node.original.originalText;
-                if (e.type == "check_node") {
-                    await this.onTreeKeywordFilterAdd({
-                        name,
-                        value,
-                        displayName,
-                    });
 
-                    this.clearSearchFiltersAfterSelection(data.instance);
-                } else if (e.type == "uncheck_node") {
-                    await this.onTreeKeywordFilterRemove({
-                        id: getIdForTreeKeyword({ name, value }),
-                    });
-                }
+    private async handleFilterUpdate(
+        e: JQuery.Event,
+        data: JsTreeCheckEventData,
+    ): Promise<void> {
+        if (this.suppressChangeEvents) return;
+        if (data.node.original.extra.type == "filter") {
+            const name = data.node.original.extra.filterName;
+            const value = data.node.original.extra.filterValue;
+            const displayName = data.node.original.originalText;
+            if (e.type == "check_node") {
+                await this.onTreeKeywordFilterAdd({
+                    name,
+                    value,
+                    displayName,
+                });
+
+                this.clearSearchFiltersAfterSelection(data.instance);
+            } else if (e.type == "uncheck_node") {
+                await this.onTreeKeywordFilterRemove({
+                    id: getIdForTreeKeyword({ name, value }),
+                });
             }
-        };
+        }
     }
 
     public updateTrees(facets: Facets, activeFilters: TextFilters) {
