@@ -12,7 +12,7 @@ import { cloneDeep } from "lodash";
 import { ResultsMetadata } from "./resultsMetadata";
 import { getIdForTreeKeyword, KeywordTree } from "./keywordTree";
 import { SearchTextField } from "./searchTextField";
-import { AppliedKeywordFilters } from "./appliedKeywordFilters";
+import { ActiveTextFilters } from "./activeTextFilters";
 import { StartScreen } from "./startScreen";
 import { getElementByIdOrThrow } from "../../assertions";
 import {
@@ -73,7 +73,7 @@ export class MapController {
     mapView: MapView;
     pagination: Pagination;
     resultsMetadata: ResultsMetadata;
-    appliedTextFilters: AppliedKeywordFilters;
+    appliedTextFilters: ActiveTextFilters;
     startScreen: StartScreen;
     // buttons regarding spatial filtering setting
     menuButtons: MenuButtons;
@@ -92,7 +92,7 @@ export class MapController {
         this.pagination = new Pagination();
         this.resultsMetadata = new ResultsMetadata();
         this.keywordTree = new KeywordTree();
-        this.appliedTextFilters = new AppliedKeywordFilters();
+        this.appliedTextFilters = new ActiveTextFilters();
         this.startScreen = new StartScreen();
         this.menuButtons = new MenuButtons();
         this.sidebarTabs = new SidebarTabs();

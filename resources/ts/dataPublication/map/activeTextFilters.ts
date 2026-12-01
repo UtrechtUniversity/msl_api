@@ -16,8 +16,8 @@ const NO_FILTER_ELEMENT =
     `<h6 class="italic">- no filter applied -</h6>` as const;
 // todo applied instead of active
 //todo change the name
-export class AppliedKeywordFilters {
-    private hasExistingAppliedTextFilters = false;
+export class ActiveTextFilters {
+    private hasActiveTextFilters = false;
     private removeBin: HTMLElement;
     //todo add text
     private activeFilterContainer: HTMLElement;
@@ -82,10 +82,10 @@ export class AppliedKeywordFilters {
         displayName: string;
         id: string;
     }) {
-        if (!this.hasExistingAppliedTextFilters)
+        if (!this.hasActiveTextFilters)
             this.activeFilterContainer.innerHTML = "";
 
-        this.hasExistingAppliedTextFilters = true;
+        this.hasActiveTextFilters = true;
 
         this.removeBin.hidden = false;
 
@@ -110,7 +110,7 @@ export class AppliedKeywordFilters {
     }
 
     public removeAllActiveTextFilters() {
-        this.hasExistingAppliedTextFilters = false;
+        this.hasActiveTextFilters = false;
         this.resetAppliedTextFiltersInUI();
     }
     // todo use directly code from method
