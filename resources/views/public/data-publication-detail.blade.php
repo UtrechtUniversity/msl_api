@@ -665,11 +665,12 @@
                         <div class="w-full py-2">
                             <table class="table-fixed w-full">
                                 <tbody>
-                                <td class="text-base p-0">
-                                    <a class='underline hover-interactive' href="https://doi.org/{{ $dataPublication->msl_doi }}">
-                                        {{ $dataPublication->msl_source }}
-                                    </a>
-                                </td>
+                                    <td class="text-base p-0">
+                                        <a class='underline hover-interactive'
+                                            href="https://doi.org/{{ $dataPublication->msl_doi }}">
+                                            {{ $dataPublication->msl_source }}
+                                        </a>
+                                    </td>
                                 </tbody>
                             </table>
                         </div>
@@ -700,7 +701,8 @@
                             <table class="table-fixed w-full">
                                 <tbody>
                                     <td class="text-base p-0">
-                                        <a class='underline hover-interactive' href="https://doi.org/{{ $dataPublication->msl_doi }}">
+                                        <a class='underline hover-interactive'
+                                            href="https://doi.org/{{ $dataPublication->msl_doi }}">
                                             {{ $dataPublication->msl_doi }}
                                         </a>
                                     </td>
@@ -756,27 +758,8 @@
                     <h4 class="detail-entry-title">References</h4>
                     <div class="detail-entry-content">
                         @foreach ($dataPublication->msl_related_identifiers as $relatedidentifier)
-                            @php
-                                $dataPublicationList = [];
-                                if ($relatedidentifier->msl_related_identifier_type == 'DOI') {
-                                    $relatedIdentifierValue = $relatedidentifier->msl_related_identifier;
-                                    $dataPublicationList[] = str_starts_with($relatedIdentifierValue, 'http')
-                                        ? $relatedIdentifierValue
-                                        : 'https://doi.org/' . $relatedIdentifierValue;
-                                } else {
-                                    if ($relatedidentifier->msl_related_identifier_type != '') {
-                                        $dataPublicationList[] = $relatedidentifier->msl_related_identifier_type;
-                                    }
-
-                                    if ($relatedidentifier->msl_related_identifier_relation_type != '') {
-                                        $dataPublicationList[] =
-                                            $relatedidentifier->msl_related_identifier_relation_type;
-                                    }
-                                }
-                            @endphp
-                            @include('public.components.list-views.table-list', [
-                                'entries' => $dataPublicationList,
-                                'withKeys' => false,
+                            @include('public.components.reference', [
+                                'identifier' => $relatedidentifier,
                             ])
                         @endforeach
                     </div>
