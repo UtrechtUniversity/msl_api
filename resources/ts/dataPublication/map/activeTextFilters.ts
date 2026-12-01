@@ -14,8 +14,6 @@ import { CLOSE_ICON } from "./icons";
 
 const NO_FILTER_ELEMENT =
     `<h6 class="italic">- no filter applied -</h6>` as const;
-// todo applied instead of active
-//todo change the name
 export class ActiveTextFilters {
     private hasActiveTextFilters = false;
     private removeBin: HTMLElement;
@@ -66,14 +64,14 @@ export class ActiveTextFilters {
     public addTextFilter(opts: ActiveTextFilterInfo): void {
         const { displayNameForUI } = this.getDisplayNameForTextFilters(opts);
 
-        this.addAppliedTextFilterElement({
+        this.addActiveTextFilterElement({
             type: opts.type,
             displayName: displayNameForUI,
             id: opts.id,
         });
     }
 
-    private addAppliedTextFilterElement({
+    private addActiveTextFilterElement({
         type,
         displayName,
         id,
@@ -89,7 +87,7 @@ export class ActiveTextFilters {
 
         this.removeBin.hidden = false;
 
-        const element = createAppliedTextFilterElement({
+        const element = createActiveTextFilterElement({
             displayName,
             id,
         });
@@ -102,7 +100,7 @@ export class ActiveTextFilters {
         this.activeFilterContainer.appendChild(element);
     }
 
-    private removeAppliedTextFilterElement({ id }: { id: string }) {
+    private removeActiveTextFilterElement({ id }: { id: string }) {
         const elementToRemove = getElementByIdOrThrow(id);
         elementToRemove.remove();
 
@@ -111,11 +109,11 @@ export class ActiveTextFilters {
 
     public removeAllActiveTextFilters() {
         this.hasActiveTextFilters = false;
-        this.resetAppliedTextFiltersInUI();
+        this.resetActiveTextFiltersInUI();
     }
     // todo use directly code from method
-    public removeAppliedTextFilter({ id }: { id: string }): void {
-        this.removeAppliedTextFilterElement({
+    public removeActiveTextFilter({ id }: { id: string }): void {
+        this.removeActiveTextFilterElement({
             id,
         });
     }
@@ -129,13 +127,13 @@ export class ActiveTextFilters {
         return { displayNameForUI: opts.displayName };
     }
     // todo change name to resetAppliedTextFilterContainer
-    private resetAppliedTextFiltersInUI() {
+    private resetActiveTextFiltersInUI() {
         this.removeBin.hidden = true;
         this.activeFilterContainer.innerHTML = NO_FILTER_ELEMENT;
     }
 }
 
-function createAppliedTextFilterElement({
+function createActiveTextFilterElement({
     displayName,
     id,
 }: {

@@ -73,7 +73,7 @@ export class MapController {
     mapView: MapView;
     pagination: Pagination;
     resultsMetadata: ResultsMetadata;
-    appliedTextFilters: ActiveTextFilters;
+    activeTextFilters: ActiveTextFilters;
     startScreen: StartScreen;
     // buttons regarding spatial filtering setting
     menuButtons: MenuButtons;
@@ -92,7 +92,7 @@ export class MapController {
         this.pagination = new Pagination();
         this.resultsMetadata = new ResultsMetadata();
         this.keywordTree = new KeywordTree();
-        this.appliedTextFilters = new ActiveTextFilters();
+        this.activeTextFilters = new ActiveTextFilters();
         this.startScreen = new StartScreen();
         this.menuButtons = new MenuButtons();
         this.sidebarTabs = new SidebarTabs();
@@ -134,7 +134,7 @@ export class MapController {
                 return isConfirmed;
             },
         });
-        this.appliedTextFilters.setHandlerfn({
+        this.activeTextFilters.setHandlerfn({
             onActiveTreeKeywordFilterRemove: async (args: {
                 id: string;
             }): Promise<void> => {
@@ -297,10 +297,10 @@ export class MapController {
         resultSet?: GeoFeatureResultSet;
         scroll?: true;
     }) => {
-        const appliedResultSet = resultSet ?? this.resultSetActiveTab;
+        const activeResultSet = resultSet ?? this.resultSetActiveTab;
         this.mapView.setMarkersStyle({
             doi,
-            resultSet: appliedResultSet,
+            resultSet: activeResultSet,
             highlightOrReset: "highlight",
         });
         this.searchResultsList.highlight(doi, { scroll: scroll ?? false });
@@ -313,11 +313,11 @@ export class MapController {
         doi: string;
         resultSet?: GeoFeatureResultSet;
     }) => {
-        const appliedResultSet = resultSet ?? this.resultSetActiveTab;
+        const activeResultSet = resultSet ?? this.resultSetActiveTab;
 
         this.mapView.setMarkersStyle({
             doi,
-            resultSet: appliedResultSet,
+            resultSet: activeResultSet,
             highlightOrReset: "reset",
         });
         this.searchResultsList.removeHighlight(doi);
@@ -340,7 +340,7 @@ export class MapController {
             type: FREE_TEXT_SEARCH_QUERY,
         });
 
-        this.appliedTextFilters.addTextFilter({
+        this.activeTextFilters.addTextFilter({
             id,
             value,
             type: FREE_TEXT_SEARCH_QUERY,
@@ -353,7 +353,7 @@ export class MapController {
 
     private async handleFreeTextSearchQueryRemove({ id }: { id: string }) {
         this.searchFilters.activeTextFilters.delete(id);
-        this.appliedTextFilters.removeAppliedTextFilter({ id });
+        this.activeTextFilters.removeActiveTextFilter({ id });
         await this.resetAndRePopulateAfterUpdate({
             except: "boundingBox",
         });
@@ -362,7 +362,7 @@ export class MapController {
     private async handleRemoveAllTextFilters() {
         this.searchFilters.activeTextFilters = new Map();
 
-        this.appliedTextFilters.removeAllActiveTextFilters();
+        this.activeTextFilters.removeAllActiveTextFilters();
         await this.resetAndRePopulateAfterUpdate({
             except: "boundingBox",
         });
@@ -382,7 +382,7 @@ export class MapController {
             type: TREE_KEYWORD,
         });
 
-        this.appliedTextFilters.addTextFilter({
+        this.activeTextFilters.addTextFilter({
             id,
             name,
             value,
@@ -397,7 +397,7 @@ export class MapController {
     private async handleTreeKeywordFilterRemove(args: {
         id: string;
     }): Promise<void> {
-        this.appliedTextFilters.removeAppliedTextFilter(args);
+        this.activeTextFilters.removeActiveTextFilter(args);
         this.searchFilters.activeTextFilters.delete(args.id);
         await this.resetAndRePopulateAfterUpdate({
             except: "boundingBox",
@@ -458,7 +458,7 @@ export class MapController {
         this.searchResultsList.resetList();
         this.resultsMetadata.removeMetadata();
         if (this.searchFilters.activeTextFilters.size === 0) {
-            this.appliedTextFilters.removeAllActiveTextFilters();
+            this.activeTextFilters.removeAllActiveTextFilters();
             if (!this.searchFilters.boundingBox) this.menuButtons.reset();
         }
         // If no filters are present,
@@ -491,7 +491,7 @@ export class MapController {
         this.showLoadingScreen({ show: true });
 
         if (!this.hasActiveFilters()) {
-            this.appliedTextFilters.removeAllActiveTextFilters();
+            this.activeTextFilters.removeAllActiveTextFilters();
             ({ facets: this.facets } = await this.getResponse());
             this.keywordTree.updateTrees(this.facets, {});
             this.sidebarTabs.setSidebarTabActive(KEYWORDS);
