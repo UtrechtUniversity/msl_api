@@ -99,22 +99,15 @@ export class ActiveTextFilters {
         this.activeFilterContainer.appendChild(element);
     }
 
-    private removeActiveTextFilterElement({ id }: { id: string }) {
-        const elementToRemove = getElementByIdOrThrow(id);
-        elementToRemove.remove();
-
-        return;
-    }
-
     public removeAllActiveTextFilters() {
         this.hasActiveTextFilters = false;
         this.resetAppliedTextFilterContainer();
     }
-    // todo use directly code from method
+
     public removeActiveTextFilter({ id }: { id: string }): void {
-        this.removeActiveTextFilterElement({
-            id,
-        });
+        const elementToRemove = getElementByIdOrThrow(id);
+        elementToRemove.remove();
+        return;
     }
 
     private getDisplayNameForTextFilters(

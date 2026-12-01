@@ -93,7 +93,7 @@ export class MapView {
             maxBoundsViscosity: 1,
         });
         this.drawMap();
-        this.init();
+        this.attachMouseEventListeners();
     }
 
     public setHandlerfn({
@@ -119,10 +119,6 @@ export class MapView {
     }) {
         this.onFeatureHoverOn = onFeatureHoverOn;
         this.onFeatureHoverOut = onFeatureHoverOut;
-    }
-    // todo remove it if it is not async
-    public init() {
-        this.attachMouseEventListeners();
     }
 
     public setDrawingEnable(drawingEnabled: boolean) {
