@@ -15,7 +15,7 @@ class Datacite4MapperTest extends TestCase
 
     public function test_map_identifier()
     {
-        $dataciteMetadata = new DataCite4Faker()->populateRandom()->toArray();
+        $dataciteMetadata = new DataCite4Faker()->toArray();
         $dataPublication = new DataPublication();
         $mapper = new Datacite4Mapper();
 

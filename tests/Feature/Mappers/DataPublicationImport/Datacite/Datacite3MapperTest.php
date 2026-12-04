@@ -15,7 +15,7 @@ class Datacite3MapperTest extends TestCase
 
     public function test_map_identifier()
     {
-        $dataciteMetadata = new DataCite3Faker()->populateRandom()->toArray();
+        $dataciteMetadata = new DataCite3Faker()->toArray();
         $dataPublication = new DataPublication();
         $mapper = new Datacite3Mapper();
 

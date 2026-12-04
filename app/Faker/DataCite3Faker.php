@@ -20,12 +20,14 @@ class DataCite3Faker
 
     private function setupBase(): void
     {
+        $doi = '10.' . $this->faker->randomNumber(5) . '/' . $this->faker->randomNumber(4) . '.' . $this->faker->word;
+
         $this->datacite = [
             "data" =>  [
-                "id" => '10.' . $this->faker->randomNumber(5) . '/' . $this->faker->randomNumber(4) . '.' . $this->faker->word,
+                "id" => $doi,
                 "type" => "dois",
                 "attributes" => [
-
+                    'doi' => $doi,
                 ]
             ]
         ];
@@ -41,7 +43,6 @@ class DataCite3Faker
     public function populateRandom(): static
     {
         $attributes = [
-            'doi' => $this->datacite['data']['id'],
             'titles' => $this->generateTitles($this->faker->numberBetween(1, 3)),
             'descriptions' => $this->generateDescriptions($this->faker->numberBetween(0, 6)),
             'rightsList' => $this->generateRights($this->faker->numberBetween(0, 3)),
@@ -60,7 +61,7 @@ class DataCite3Faker
             'formats' => $this->generateFormats($this->faker->numberBetween(0, 3)),
         ];
 
-        $this->datacite['data']['attributes'] = $attributes;
+        $this->datacite['data']['attributes'] = array_merge($this->datacite['data']['attributes'], $attributes);
 
         return $this;
     }
