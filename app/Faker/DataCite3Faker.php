@@ -18,7 +18,7 @@ class DataCite3Faker
         $this->setupBase();
     }
 
-    private function setupBase()
+    private function setupBase(): void
     {
         $this->datacite = [
             "data" =>  [
@@ -29,6 +29,13 @@ class DataCite3Faker
                 ]
             ]
         ];
+    }
+
+    public function setAttribute(string $key, mixed $value): static
+    {
+        $this->datacite['data']['attributes'][$key] = $value;
+
+        return $this;
     }
 
     public function populateRandom(): static
