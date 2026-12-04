@@ -249,25 +249,48 @@ class Datacite4MapperTest extends TestCase
 
     public function test_map_funding_references()
     {
-        $dataciteMetadata = new DataCite4Faker()->populateRandom()->toArray();
+        $dataciteMetadata = new DataCite4Faker()->setAttribute(
+            'fundingReferences', [
+                [
+                    'awardUri' => 'https://cordis.europa.eu/project/rcn/100180_en.html',
+                    'awardTitle' => 'MOTivational strength of ecosystem services and alternative ways to express the value of BIOdiversity',
+                    'funderName' => 'European Commission',
+                    'awardNumber' => '282625',
+                    'funderIdentifier' => 'https://doi.org/10.13039/501100000780',
+                    'funderIdentifierType' => 'Crossref Funder ID',
+                    'schemeUri' => 'https://www.crossref.org/services/funder-registry/',
+                ],
+                [
+                    'awardUri' => 'https://cordis.europa.eu/project/rcn/100603_en.html',
+                    'awardTitle' => 'Institutionalizing global genetic-resource commons. Global Strategies for accessing and using essential public knowledge assets in the life sciences',
+                    'funderName' => 'European Commission',
+                    'awardNumber' => '284382',
+                    'funderIdentifier' => 'https://doi.org/10.13039/501100000780',
+                    'funderIdentifierType' => 'Crossref Funder ID'
+                ]
+            ]
+        )->toArray();
         $dataPublication = DataPublication::factory()->create();
         $mapper = new Datacite4Mapper();
 
         $dataPublication = $mapper->mapFundingReferences($dataciteMetadata, $dataPublication);
 
-        $dataciteFundingReferences = $dataciteMetadata['data']['attributes']['fundingReferences'];
+        $this->assertCount(2, $dataPublication->fundingReferences);
 
-        $this->assertCount(count($dataciteFundingReferences), $dataPublication->fundingReferences);
+        $this->assertEquals($dataPublication->fundingReferences[0]->funder_name, 'European Commission');
+        $this->assertEquals($dataPublication->fundingReferences[0]->funder_identifier, 'https://doi.org/10.13039/501100000780');
+        $this->assertEquals($dataPublication->fundingReferences[0]->funder_identifier_type, 'Crossref Funder ID');
+        $this->assertEquals($dataPublication->fundingReferences[0]->scheme_uri, 'https://www.crossref.org/services/funder-registry/');
+        $this->assertEquals($dataPublication->fundingReferences[0]->award_number, '282625');
+        $this->assertEquals($dataPublication->fundingReferences[0]->award_uri, 'https://cordis.europa.eu/project/rcn/100180_en.html');
+        $this->assertEquals($dataPublication->fundingReferences[0]->award_title, 'MOTivational strength of ecosystem services and alternative ways to express the value of BIOdiversity');
 
-        for ($i = 0; $i < count($dataPublication->fundingReferences); $i++) {
-            $this->assertEquals($dataPublication->fundingReferences[$i]->funder_name, $dataciteFundingReferences[$i]['funderName']);
-            $this->assertEquals($dataPublication->fundingReferences[$i]->funder_identifier, $dataciteFundingReferences[$i]['funderIdentifier'] ?? '');
-            $this->assertEquals($dataPublication->fundingReferences[$i]->funder_identifier_type, $dataciteFundingReferences[$i]['funderIdentifierType'] ?? '');
-            $this->assertEquals($dataPublication->fundingReferences[$i]->scheme_uri, $dataciteFundingReferences[$i]['schemeURI'] ?? '');
-            $this->assertEquals($dataPublication->fundingReferences[$i]->award_number, $dataciteFundingReferences[$i]['awardNumber'] ?? '');
-            $this->assertEquals($dataPublication->fundingReferences[$i]->award_uri, $dataciteFundingReferences[$i]['awardUri'] ?? '');
-            $this->assertEquals($dataPublication->fundingReferences[$i]->award_title, $dataciteFundingReferences[$i]['awardTitle'] ?? '');
-        }
+        $this->assertEquals($dataPublication->fundingReferences[1]->funder_name, 'European Commission');
+        $this->assertEquals($dataPublication->fundingReferences[1]->funder_identifier, 'https://doi.org/10.13039/501100000780');
+        $this->assertEquals($dataPublication->fundingReferences[1]->funder_identifier_type, 'Crossref Funder ID');
+        $this->assertEquals($dataPublication->fundingReferences[1]->award_number, '284382');
+        $this->assertEquals($dataPublication->fundingReferences[1]->award_uri, 'https://cordis.europa.eu/project/rcn/100603_en.html');
+        $this->assertEquals($dataPublication->fundingReferences[1]->award_title, 'Institutionalizing global genetic-resource commons. Global Strategies for accessing and using essential public knowledge assets in the life sciences');
     }
 
     public function test_map_language()

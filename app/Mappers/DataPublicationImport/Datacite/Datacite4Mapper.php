@@ -322,7 +322,7 @@ class Datacite4Mapper implements MapperInterface
                     'funder_name' => $fundingReference['funderName'],
                     'funder_identifier' => ($fundingReference['funderIdentifier'] ?? ''),
                     'funder_identifier_type' => ($fundingReference['funderIdentifierType'] ?? ''),
-                    'scheme_uri' => ($fundingReference['schemeURI'] ?? ''),
+                    'scheme_uri' => ($fundingReference['schemeUri'] ?? ''),
                     'award_number' => ($fundingReference['awardNumber'] ?? ''),
                     'award_uri' => ($fundingReference['awardUri'] ?? ''),
                     'award_title' => ($fundingReference['awardTitle'] ?? ''),
