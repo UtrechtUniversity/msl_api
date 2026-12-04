@@ -64,24 +64,58 @@ class Datacite3MapperTest extends TestCase
         $this->assertEquals($dataPublication->title, 'Test Title 2');
     }
 
-    public function test_map_descriptions()
+    public function test_map_descriptions_no_duplicate_types()
     {
-        $dataciteMetadata = new DataCite3Faker()->populateRandom()->toArray();
+        $dataciteMetadata = new DataCite3Faker()->setAttribute(
+            'descriptions', [
+                [
+                    'description' => 'Test Description 1',
+                    'descriptionType' => 'Abstract',
+                    'lang' => 'en'
+                ],
+                [
+                    'description' => 'Test Description 2',
+                    'descriptionType' => 'Methods',
+                ]
+            ]
+        )->toArray();
+
         $dataPublication = DataPublication::factory()->create();
         $mapper = new Datacite3Mapper();
 
         $dataPublication = $mapper->mapDescriptions($dataciteMetadata, $dataPublication);
 
-        $dataciteDescriptionTypes = array_unique(Arr::pluck($dataciteMetadata['data']['attributes']['descriptions'], 'descriptionType'));
-        $dataciteDescriptionDescriptions = Arr::pluck($dataciteMetadata['data']['attributes']['descriptions'], 'description');
+        $this->assertEquals($dataPublication->descriptions[0]->description, 'Test Description 1');
+        $this->assertEquals($dataPublication->descriptions[0]->type, 'Abstract');
+        $this->assertEquals($dataPublication->descriptions[1]->description, 'Test Description 2');
+        $this->assertEquals($dataPublication->descriptions[1]->type, 'Methods');
+    }
 
-        $this->assertCount(count($dataciteDescriptionTypes), $dataPublication->descriptions);
+    public function test_map_descriptions_duplicate_types()
+    {
+        $dataciteMetadata = new DataCite3Faker()->setAttribute(
+            'descriptions', [
+                [
+                    'description' => 'Test Description 1',
+                    'descriptionType' => 'Abstract',
+                    'lang' => 'nl'
+                ],
+                [
+                    'description' => 'Test Description 2',
+                    'descriptionType' => 'Abstract',
+                    'lang' => 'en'
+                ]
+            ]
+        )->toArray();
 
-        foreach($dataPublication->descriptions as $description)
-        {
-            $this->assertContains($description->description, $dataciteDescriptionDescriptions);
-            $this->assertContains($description->type, $dataciteDescriptionTypes);
-        }
+        $dataPublication = DataPublication::factory()->create();
+        $mapper = new Datacite3Mapper();
+
+        $dataPublication = $mapper->mapDescriptions($dataciteMetadata, $dataPublication);
+
+        $this->assertEquals($dataPublication->descriptions[0]->description, 'Test Description 2');
+        $this->assertEquals($dataPublication->descriptions[0]->type, 'Abstract');
+        $this->assertCount(1, $dataPublication->descriptions);
     }
 
     public function test_map_rights()
