@@ -125,7 +125,7 @@ class Datacite3Mapper implements MapperInterface
                     'uri' => ($right['rightsUri'] ?? ''),
                     'identifier' => ($right['rightsIdentifier'] ?? ''),
                     'identifier_scheme' => ($right['rightsIdentifierScheme'] ?? ''),
-                    'identifier_scheme_uri' => ($right['schemeUri'] ?? ''),
+                    'identifier_scheme_uri' => ($right['schemeURI'] ?? ''),
                 ]);
             }
         }

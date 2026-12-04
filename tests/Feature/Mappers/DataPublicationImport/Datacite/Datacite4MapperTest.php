@@ -120,23 +120,41 @@ class Datacite4MapperTest extends TestCase
 
     public function test_map_rights()
     {
-        $dataciteMetadata = new DataCite4Faker()->populateRandom()->toArray();
+        $dataciteMetadata = new DataCite4Faker()->setAttribute(
+            'rightsList', [
+                [
+                    'rights' => 'CreativeCommonsAttribution',
+                ],
+                [
+                    'rights' => 'Apache License, Version 2.0',
+                    'rightsUri' => 'https://creativecommons.org/licenses/by/3.0/de/',
+                    'rightsIdentifier' => 'CC-BY-3.0',
+                    'rightsIdentifierScheme' => 'SPDX',
+                    'schemeURI' => 'https://spdx.org/licenses/',
+                ],
+                [
+                    'rights' => 'Apache License, Version 3.0',
+                    'rightsIdentifier' => 'CC-BY-4.0',
+                ],
+            ]
+        )->toArray();
+
         $dataPublication = DataPublication::factory()->create();
         $mapper = new Datacite4Mapper();
 
         $dataPublication = $mapper->mapRights($dataciteMetadata, $dataPublication);
 
-        $dataciteRights = $dataciteMetadata['data']['attributes']['rightsList'];
+        $this->assertCount(3, $dataPublication->rights);
+        $this->assertEquals($dataPublication->rights[0]->right, 'CreativeCommonsAttribution');
 
-        $this->assertCount(count($dataciteRights), $dataPublication->rights);
+        $this->assertEquals($dataPublication->rights[1]->right, 'Apache License, Version 2.0');
+        $this->assertEquals($dataPublication->rights[1]->uri, 'https://creativecommons.org/licenses/by/3.0/de/');
+        $this->assertEquals($dataPublication->rights[1]->identifier, 'CC-BY-3.0');
+        $this->assertEquals($dataPublication->rights[1]->identifier_scheme, 'SPDX');
+        $this->assertEquals($dataPublication->rights[1]->identifier_scheme_uri, 'https://spdx.org/licenses/');
 
-        for ($i = 0; $i < count($dataPublication->rights); $i++) {
-            $this->assertEquals($dataPublication->rights[$i]->right, $dataciteRights[$i]['rights']);
-            $this->assertEquals($dataPublication->rights[$i]->uri, $dataciteRights[$i]['rightsUri'] ?? '');
-            $this->assertEquals($dataPublication->rights[$i]->identifier, $dataciteRights[$i]['rightsIdentifier'] ?? '');
-            $this->assertEquals($dataPublication->rights[$i]->identifier_scheme, $dataciteRights[$i]['rightsIdentifierScheme'] ?? '');
-            $this->assertEquals($dataPublication->rights[$i]->identifier_scheme_uri, $dataciteRights[$i]['schemeUri'] ?? '');
-        }
+        $this->assertEquals($dataPublication->rights[2]->right, 'Apache License, Version 3.0');
+        $this->assertEquals($dataPublication->rights[2]->identifier, 'CC-BY-4.0');
     }
 
     public function test_publication_year_mapping()
