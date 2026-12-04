@@ -15,7 +15,7 @@ class Datacite4MapperTest extends TestCase
 
     public function test_map_identifier()
     {
-        $dataciteMetadata = new DataCite4Faker()->populate()->toArray();
+        $dataciteMetadata = new DataCite4Faker()->populateRandom()->toArray();
         $dataPublication = new DataPublication();
         $mapper = new Datacite4Mapper();
 
@@ -26,7 +26,7 @@ class Datacite4MapperTest extends TestCase
 
     public function test_map_titles()
     {
-        $dataciteMetadata = new DataCite4Faker()->populate()->toArray();
+        $dataciteMetadata = new DataCite4Faker()->populateRandom()->toArray();
         $dataPublication = new DataPublication();
         $mapper = new Datacite4Mapper();
 
@@ -38,7 +38,7 @@ class Datacite4MapperTest extends TestCase
 
     public function test_map_descriptions()
     {
-        $dataciteMetadata = new DataCite4Faker()->populate()->toArray();
+        $dataciteMetadata = new DataCite4Faker()->populateRandom()->toArray();
         $dataPublication = DataPublication::factory()->create();
         $mapper = new Datacite4Mapper();
 
@@ -59,7 +59,7 @@ class Datacite4MapperTest extends TestCase
 
     public function test_map_rights()
     {
-        $dataciteMetadata = new DataCite4Faker()->populate()->toArray();
+        $dataciteMetadata = new DataCite4Faker()->populateRandom()->toArray();
         $dataPublication = DataPublication::factory()->create();
         $mapper = new Datacite4Mapper();
 
@@ -80,7 +80,7 @@ class Datacite4MapperTest extends TestCase
 
     public function test_publication_year_mapping()
     {
-        $dataciteMetadata = new DataCite4Faker()->populate()->toArray();
+        $dataciteMetadata = new DataCite4Faker()->populateRandom()->toArray();
         $dataPublication = new DataPublication();
         $mapper = new Datacite4Mapper();
 
@@ -91,7 +91,7 @@ class Datacite4MapperTest extends TestCase
 
     public function test_map_alternate_identifiers()
     {
-        $dataciteMetadata = new DataCite4Faker()->populate()->toArray();
+        $dataciteMetadata = new DataCite4Faker()->populateRandom()->toArray();
         $dataPublication = DataPublication::factory()->create();
         $mapper = new Datacite4Mapper();
 
@@ -109,7 +109,7 @@ class Datacite4MapperTest extends TestCase
 
     public function test_map_related_identifiers()
     {
-        $dataciteMetadata = new DataCite4Faker()->populate()->toArray();
+        $dataciteMetadata = new DataCite4Faker()->populateRandom()->toArray();
         $dataPublication = DataPublication::factory()->create();
         $mapper = new Datacite4Mapper();
 
@@ -132,7 +132,7 @@ class Datacite4MapperTest extends TestCase
 
     public function test_map_url()
     {
-        $dataciteMetadata = new DataCite4Faker()->populate()->toArray();
+        $dataciteMetadata = new DataCite4Faker()->populateRandom()->toArray();
         $dataPublication = new DataPublication();
         $mapper = new Datacite4Mapper();
 
@@ -143,7 +143,7 @@ class Datacite4MapperTest extends TestCase
 
     public function test_map_funding_references()
     {
-        $dataciteMetadata = new DataCite4Faker()->populate()->toArray();
+        $dataciteMetadata = new DataCite4Faker()->populateRandom()->toArray();
         $dataPublication = DataPublication::factory()->create();
         $mapper = new Datacite4Mapper();
 
@@ -166,7 +166,7 @@ class Datacite4MapperTest extends TestCase
 
     public function test_map_language()
     {
-        $dataciteMetadata = new DataCite4Faker()->populate()->toArray();
+        $dataciteMetadata = new DataCite4Faker()->populateRandom()->toArray();
         $dataPublication = new DataPublication();
         $mapper = new Datacite4Mapper();
 
@@ -177,7 +177,7 @@ class Datacite4MapperTest extends TestCase
 
     public function test_map_dates()
     {
-        $dataciteMetadata = new DataCite4Faker()->populate()->toArray();
+        $dataciteMetadata = new DataCite4Faker()->populateRandom()->toArray();
         $dataPublication = DataPublication::factory()->create();
         $mapper = new Datacite4Mapper();
 
@@ -196,7 +196,7 @@ class Datacite4MapperTest extends TestCase
 
     public function test_map_publishers()
     {
-        $dataciteMetadata = new DataCite4Faker()->populate()->toArray();
+        $dataciteMetadata = new DataCite4Faker()->populateRandom()->toArray();
         $dataPublication = new DataPublication();
         $mapper = new Datacite4Mapper();
 
@@ -213,7 +213,7 @@ class Datacite4MapperTest extends TestCase
 
     public function test_map_creators()
     {
-        $dataciteMetadata = new DataCite4Faker()->populate()->toArray();
+        $dataciteMetadata = new DataCite4Faker()->populateRandom()->toArray();
         $dataPublication = DataPublication::factory()->create();
         $mapper = new Datacite4Mapper();
 
@@ -253,7 +253,7 @@ class Datacite4MapperTest extends TestCase
 
     public function test_map_version()
     {
-        $dataciteMetadata = new DataCite4Faker()->populate()->toArray();
+        $dataciteMetadata = new DataCite4Faker()->populateRandom()->toArray();
         $dataPublication = new DataPublication();
         $mapper = new Datacite4Mapper();
 
@@ -264,7 +264,7 @@ class Datacite4MapperTest extends TestCase
 
     public function test_map_resource_types()
     {
-        $dataciteMetadata = new DataCite4Faker()->populate()->toArray();
+        $dataciteMetadata = new DataCite4Faker()->populateRandom()->toArray();
         $dataPublication = new DataPublication();
         $mapper = new Datacite4Mapper();
 
@@ -276,7 +276,7 @@ class Datacite4MapperTest extends TestCase
 
     public function test_map_contributors()
     {
-        $dataciteMetadata = new DataCite4Faker()->populate()->toArray();
+        $dataciteMetadata = new DataCite4Faker()->populateRandom()->toArray();
         $dataPublication = DataPublication::factory()->create();
         $mapper = new Datacite4Mapper();
 
@@ -317,7 +317,7 @@ class Datacite4MapperTest extends TestCase
 
     public function test_map_sizes()
     {
-        $dataciteMetadata = new DataCite4Faker()->populate()->toArray();
+        $dataciteMetadata = new DataCite4Faker()->populateRandom()->toArray();
         $dataPublication = DataPublication::factory()->create();
         $mapper = new Datacite4Mapper();
 
@@ -334,7 +334,7 @@ class Datacite4MapperTest extends TestCase
 
     public function test_map_formats()
     {
-        $dataciteMetadata = new DataCite4Faker()->populate()->toArray();
+        $dataciteMetadata = new DataCite4Faker()->populateRandom()->toArray();
         $dataPublication = DataPublication::factory()->create();
         $mapper = new Datacite4Mapper();
 

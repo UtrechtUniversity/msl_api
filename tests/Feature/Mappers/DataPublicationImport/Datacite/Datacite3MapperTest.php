@@ -15,7 +15,7 @@ class Datacite3MapperTest extends TestCase
 
     public function test_map_identifier()
     {
-        $dataciteMetadata = new DataCite3Faker()->populate()->toArray();
+        $dataciteMetadata = new DataCite3Faker()->populateRandom()->toArray();
         $dataPublication = new DataPublication();
         $mapper = new Datacite3Mapper();
 
@@ -26,7 +26,7 @@ class Datacite3MapperTest extends TestCase
 
     public function test_map_titles()
     {
-        $dataciteMetadata = new DataCite3Faker()->populate()->toArray();
+        $dataciteMetadata = new DataCite3Faker()->populateRandom()->toArray();
         $dataPublication = new DataPublication();
         $mapper = new Datacite3Mapper();
 
@@ -38,7 +38,7 @@ class Datacite3MapperTest extends TestCase
 
     public function test_map_descriptions()
     {
-        $dataciteMetadata = new DataCite3Faker()->populate()->toArray();
+        $dataciteMetadata = new DataCite3Faker()->populateRandom()->toArray();
         $dataPublication = DataPublication::factory()->create();
         $mapper = new Datacite3Mapper();
 
@@ -58,7 +58,7 @@ class Datacite3MapperTest extends TestCase
 
     public function test_map_rights()
     {
-        $dataciteMetadata = new DataCite3Faker()->populate()->toArray();
+        $dataciteMetadata = new DataCite3Faker()->populateRandom()->toArray();
         $dataPublication = DataPublication::factory()->create();
         $mapper = new Datacite3Mapper();
 
@@ -79,7 +79,7 @@ class Datacite3MapperTest extends TestCase
 
     public function test_publication_year_mapping()
     {
-        $dataciteMetadata = new DataCite3Faker()->populate()->toArray();
+        $dataciteMetadata = new DataCite3Faker()->populateRandom()->toArray();
         $dataPublication = new DataPublication();
         $mapper = new Datacite3Mapper();
 
@@ -90,7 +90,7 @@ class Datacite3MapperTest extends TestCase
 
     public function test_map_alternate_identifiers()
     {
-        $dataciteMetadata = new DataCite3Faker()->populate()->toArray();
+        $dataciteMetadata = new DataCite3Faker()->populateRandom()->toArray();
         $dataPublication = DataPublication::factory()->create();
         $mapper = new Datacite3Mapper();
 
@@ -108,7 +108,7 @@ class Datacite3MapperTest extends TestCase
 
     public function test_map_related_identifiers()
     {
-        $dataciteMetadata = new DataCite3Faker()->populate()->toArray();
+        $dataciteMetadata = new DataCite3Faker()->populateRandom()->toArray();
         $dataPublication = DataPublication::factory()->create();
         $mapper = new Datacite3Mapper();
 
@@ -131,7 +131,7 @@ class Datacite3MapperTest extends TestCase
 
     public function test_map_url()
     {
-        $dataciteMetadata = new DataCite3Faker()->populate()->toArray();
+        $dataciteMetadata = new DataCite3Faker()->populateRandom()->toArray();
         $dataPublication = new DataPublication();
         $mapper = new Datacite3Mapper();
 
@@ -142,7 +142,7 @@ class Datacite3MapperTest extends TestCase
 
     public function test_map_language()
     {
-        $dataciteMetadata = new DataCite3Faker()->populate()->toArray();
+        $dataciteMetadata = new DataCite3Faker()->populateRandom()->toArray();
         $dataPublication = new DataPublication();
         $mapper = new Datacite3Mapper();
 
@@ -153,7 +153,7 @@ class Datacite3MapperTest extends TestCase
 
     public function test_map_dates()
     {
-        $dataciteMetadata = new DataCite3Faker()->populate()->toArray();
+        $dataciteMetadata = new DataCite3Faker()->populateRandom()->toArray();
         $dataPublication = DataPublication::factory()->create();
         $mapper = new Datacite3Mapper();
 
@@ -172,7 +172,7 @@ class Datacite3MapperTest extends TestCase
 
     public function test_map_publishers()
     {
-        $dataciteMetadata = new DataCite3Faker()->populate()->toArray();
+        $dataciteMetadata = new DataCite3Faker()->populateRandom()->toArray();
         $dataPublication = new DataPublication();
         $mapper = new Datacite3Mapper();
 
@@ -183,7 +183,7 @@ class Datacite3MapperTest extends TestCase
 
     public function test_map_creators()
     {
-        $dataciteMetadata = new DataCite3Faker()->populate()->toArray();
+        $dataciteMetadata = new DataCite3Faker()->populateRandom()->toArray();
         $dataPublication = DataPublication::factory()->create();
         $mapper = new Datacite3Mapper();
 
@@ -216,7 +216,7 @@ class Datacite3MapperTest extends TestCase
 
     public function test_map_version()
     {
-        $dataciteMetadata = new DataCite3Faker()->populate()->toArray();
+        $dataciteMetadata = new DataCite3Faker()->populateRandom()->toArray();
         $dataPublication = new DataPublication();
         $mapper = new Datacite3Mapper();
 
@@ -227,7 +227,7 @@ class Datacite3MapperTest extends TestCase
 
     public function test_map_resource_types()
     {
-        $dataciteMetadata = new DataCite3Faker()->populate()->toArray();
+        $dataciteMetadata = new DataCite3Faker()->populateRandom()->toArray();
         $dataPublication = new DataPublication();
         $mapper = new Datacite3Mapper();
 
@@ -239,7 +239,7 @@ class Datacite3MapperTest extends TestCase
 
     public function test_map_contributors()
     {
-        $dataciteMetadata = new DataCite3Faker()->populate()->toArray();
+        $dataciteMetadata = new DataCite3Faker()->populateRandom()->toArray();
         $dataPublication = DataPublication::factory()->create();
         $mapper = new Datacite3Mapper();
 
@@ -273,7 +273,7 @@ class Datacite3MapperTest extends TestCase
 
     public function test_map_sizes()
     {
-        $dataciteMetadata = new DataCite3Faker()->populate()->toArray();
+        $dataciteMetadata = new DataCite3Faker()->populateRandom()->toArray();
         $dataPublication = DataPublication::factory()->create();
         $mapper = new Datacite3Mapper();
 
@@ -290,7 +290,7 @@ class Datacite3MapperTest extends TestCase
 
     public function test_map_formats()
     {
-        $dataciteMetadata = new DataCite3Faker()->populate()->toArray();
+        $dataciteMetadata = new DataCite3Faker()->populateRandom()->toArray();
         $dataPublication = DataPublication::factory()->create();
         $mapper = new Datacite3Mapper();
 

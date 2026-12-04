@@ -31,7 +31,7 @@ class DataCite4Faker
         ];
     }
 
-    public function populate(): static
+    public function populateRandom(): static
     {
         $attributes = [
             'doi' => $this->datacite['data']['id'],
