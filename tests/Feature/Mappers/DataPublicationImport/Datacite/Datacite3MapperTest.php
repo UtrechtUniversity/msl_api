@@ -235,13 +235,16 @@ class Datacite3MapperTest extends TestCase
 
     public function test_map_url()
     {
-        $dataciteMetadata = new DataCite3Faker()->populateRandom()->toArray();
+        $dataciteMetadata = new DataCite3Faker()->setAttribute(
+            'url', 'https://example.com/data'
+        )->toArray();
+
         $dataPublication = new DataPublication();
         $mapper = new Datacite3Mapper();
 
         $dataPublication = $mapper->mapUrl($dataciteMetadata, $dataPublication);
 
-        $this->assertEquals($dataciteMetadata['data']['attributes']['url'], $dataPublication->source_landing_page_url);
+        $this->assertEquals('https://example.com/data', $dataPublication->source_landing_page_url);
     }
 
     public function test_map_language()

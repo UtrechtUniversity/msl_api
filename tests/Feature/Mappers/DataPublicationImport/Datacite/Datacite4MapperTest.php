@@ -235,13 +235,16 @@ class Datacite4MapperTest extends TestCase
 
     public function test_map_url()
     {
-        $dataciteMetadata = new DataCite4Faker()->populateRandom()->toArray();
+        $dataciteMetadata = new DataCite4Faker()->setAttribute(
+            'url', 'https://example.com/data'
+        )->toArray();
+
         $dataPublication = new DataPublication();
         $mapper = new Datacite4Mapper();
 
         $dataPublication = $mapper->mapUrl($dataciteMetadata, $dataPublication);
 
-        $this->assertEquals($dataciteMetadata['data']['attributes']['url'], $dataPublication->source_landing_page_url);
+        $this->assertEquals('https://example.com/data', $dataPublication->source_landing_page_url);
     }
 
     public function test_map_funding_references()
