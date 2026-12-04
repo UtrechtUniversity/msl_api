@@ -24,16 +24,44 @@ class Datacite4MapperTest extends TestCase
         $this->assertEquals($dataciteMetadata['data']['attributes']['doi'], $dataPublication->doi);
     }
 
-    public function test_map_titles()
+    public function test_map_titles_single_title()
     {
-        $dataciteMetadata = new DataCite4Faker()->populateRandom()->toArray();
+        $dataciteMetadata = new DataCite4Faker()->setAttribute(
+            'titles', [
+                [
+                    'title' => 'Test Title'
+                ]
+            ]
+        )->toArray();
+
         $dataPublication = new DataPublication();
         $mapper = new Datacite4Mapper();
 
         $dataPublication = $mapper->mapTitles($dataciteMetadata, $dataPublication);
 
-        $dataciteTitles = Arr::pluck($dataciteMetadata['data']['attributes']['titles'], 'title');
-        $this->assertContains($dataPublication->title, $dataciteTitles);
+        $this->assertEquals($dataPublication->title, 'Test Title');
+    }
+
+    public function test_map_titles_multiple_titles()
+    {
+        $dataciteMetadata = new DataCite4Faker()->setAttribute(
+            'titles', [
+                [
+                    'title' => 'Test Title 1',
+                    'titleType' => 'TranslatedTitle'
+                ],
+                [
+                    'title' => 'Test Title 2',
+                ]
+            ]
+        )->toArray();
+
+        $dataPublication = new DataPublication();
+        $mapper = new Datacite4Mapper();
+
+        $dataPublication = $mapper->mapTitles($dataciteMetadata, $dataPublication);
+
+        $this->assertEquals($dataPublication->title, 'Test Title 2');
     }
 
     public function test_map_descriptions()
