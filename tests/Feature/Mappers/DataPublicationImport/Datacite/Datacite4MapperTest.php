@@ -194,25 +194,43 @@ class Datacite4MapperTest extends TestCase
 
     public function test_map_related_identifiers()
     {
-        $dataciteMetadata = new DataCite4Faker()->populateRandom()->toArray();
+        $dataciteMetadata = new DataCite4Faker()->setAttribute(
+            'relatedIdentifiers', [
+                [
+                    'relatedIdentifier' => '10.21384/bar',
+                    'relatedIdentifierType' => 'DOI',
+                    'relationType' => 'IsCitedBy',
+                    'resourceTypeGeneral' => 'JournalArticle',
+                ],
+                [
+                    'schemeUri' => 'http://www.ddialliance.org/Specification/DDI-Lifecycle/3.1/XMLSchema/instance.xsd',
+                    'schemeType' => 'XSD',
+                    'relationType' => 'HasMetadata',
+                    'relatedIdentifier' => 'https://example.com/',
+                    'relatedIdentifierType' => 'URL',
+                    'relatedMetadataScheme' => 'DDI-L',
+                ]
+            ]
+        )->toArray();
+
         $dataPublication = DataPublication::factory()->create();
         $mapper = new Datacite4Mapper();
 
         $dataPublication = $mapper->mapRelatedIdentifiers($dataciteMetadata, $dataPublication);
 
-        $dataciteRelatedIdentifiers = $dataciteMetadata['data']['attributes']['relatedIdentifiers'];
+        $this->assertCount(2, $dataPublication->relatedIdentifiers);
 
-        $this->assertCount(count($dataciteRelatedIdentifiers), $dataPublication->relatedIdentifiers);
+        $this->assertEquals($dataPublication->relatedIdentifiers[0]->identifier, '10.21384/bar');
+        $this->assertEquals($dataPublication->relatedIdentifiers[0]->type, 'DOI');
+        $this->assertEquals($dataPublication->relatedIdentifiers[0]->relation_type, 'IsCitedBy');
+        $this->assertEquals($dataPublication->relatedIdentifiers[0]->resource_type_general, 'JournalArticle');
 
-        for ($i = 0; $i < count($dataPublication->relatedIdentifiers); $i++) {
-            $this->assertEquals($dataPublication->relatedIdentifiers[$i]->identifier, $dataciteRelatedIdentifiers[$i]['relatedIdentifier']);
-            $this->assertEquals($dataPublication->relatedIdentifiers[$i]->type, $dataciteRelatedIdentifiers[$i]['relatedIdentifierType']);
-            $this->assertEquals($dataPublication->relatedIdentifiers[$i]->relation_type, $dataciteRelatedIdentifiers[$i]['relationType']);
-            $this->assertEquals($dataPublication->relatedIdentifiers[$i]->metadata_scheme, $dataciteRelatedIdentifiers[$i]['relatedMetadataScheme'] ?? '');
-            $this->assertEquals($dataPublication->relatedIdentifiers[$i]->metadata_scheme_uri, $dataciteRelatedIdentifiers[$i]['schemeURI'] ?? '');
-            $this->assertEquals($dataPublication->relatedIdentifiers[$i]->metadata_scheme_type, $dataciteRelatedIdentifiers[$i]['schemeType'] ?? '');
-            $this->assertEquals($dataPublication->relatedIdentifiers[$i]->resource_type_general, $dataciteRelatedIdentifiers[$i]['resourceTypeGeneral'] ?? '');
-        }
+        $this->assertEquals($dataPublication->relatedIdentifiers[1]->metadata_scheme_uri, 'http://www.ddialliance.org/Specification/DDI-Lifecycle/3.1/XMLSchema/instance.xsd');
+        $this->assertEquals($dataPublication->relatedIdentifiers[1]->metadata_scheme_type, 'XSD');
+        $this->assertEquals($dataPublication->relatedIdentifiers[1]->relation_type, 'HasMetadata');
+        $this->assertEquals($dataPublication->relatedIdentifiers[1]->identifier, 'https://example.com/');
+        $this->assertEquals($dataPublication->relatedIdentifiers[1]->type, 'URL');
+        $this->assertEquals($dataPublication->relatedIdentifiers[1]->metadata_scheme, 'DDI-L');
     }
 
     public function test_map_url()
