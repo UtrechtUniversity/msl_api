@@ -173,20 +173,23 @@ class Datacite3MapperTest extends TestCase
 
     public function test_map_alternate_identifiers()
     {
-        $dataciteMetadata = new DataCite3Faker()->populateRandom()->toArray();
+        $dataciteMetadata = new DataCite3Faker()->setAttribute(
+            'alternateIdentifiers', [
+                [
+                    'alternateIdentifierType' => 'Local accession number',
+                    'alternateIdentifier' => 'E-GEOD-3481',
+                ]
+            ]
+        )->toArray();
+
         $dataPublication = DataPublication::factory()->create();
         $mapper = new Datacite3Mapper();
 
         $dataPublication = $mapper->mapAlternateIdentifiers($dataciteMetadata, $dataPublication);
 
-        $dataciteAlternateIdentifiers = $dataciteMetadata['data']['attributes']['alternateIdentifiers'];
-
-        $this->assertCount(count($dataciteAlternateIdentifiers), $dataPublication->alternateIdentifiers);
-
-        for ($i = 0; $i < count($dataPublication->alternateIdentifiers); $i++) {
-            $this->assertEquals($dataPublication->alternateIdentifiers[$i]->identifier, $dataciteAlternateIdentifiers[$i]['alternateIdentifier']);
-            $this->assertEquals($dataPublication->alternateIdentifiers[$i]->type, $dataciteAlternateIdentifiers[$i]['alternateIdentifierType'] ?? '');
-        }
+        $this->assertCount(1, $dataPublication->alternateIdentifiers);
+        $this->assertEquals($dataPublication->alternateIdentifiers[0]->identifier, 'E-GEOD-3481');
+        $this->assertEquals($dataPublication->alternateIdentifiers[0]->type, 'Local accession number');
     }
 
     public function test_map_related_identifiers()
