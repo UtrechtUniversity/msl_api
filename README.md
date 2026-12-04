@@ -4,50 +4,6 @@
 
 This repository contains the code for the [EPOS MSL data catalogue](https://epos-msl.uu.nl/). The applications requires a specific [CKAN](https://ckan.org/) server is to run besides this application. This application is build using [Laravel](https://laravel.com/). The frontend is build using [Tailwind](https://tailwindcss.com/).
 
-## Laravel Sail / Docker
-
-The project contains a Docker Compose setup build using Laravel Sail. An vs code devcontainer setup is also included. If you are setting up the project where no PHP/Composer is available you can use the following command to install Laravel sail to run the containers. 
-
-```
-sudo docker run --rm \
-    -u "$(id -u):$(id -g)" \
-    -v "$(pwd):/var/www/html" \
-    -w /var/www/html \
-    laravelsail/php84-composer:latest \
-    composer install --ignore-platform-reqs
-```
-
-## Project setup
-
-Install project dependencies:
-
-```
-composer install
-```
-
-Add an .env file for the application. You can use the example as a base
-
-```
-cp .env.example .env
-```
-
-Create the application key:
-
-```
-php artisan key:generate
-```
-
-Run database migrations:
-
-```
-php artisan migrate
-```
-
-Run database seeders:
-
-```
-php artisan db:seed
-```
 
 ## Queue processor
 
@@ -55,6 +11,15 @@ This project uses queued jobs for several tasks like importing data publications
 ```
 php artisan queue:work  --rest=1 --tries=3 --timeout=300
 ```
+
+By default, jobs are stored in the database (`QUEUE_CONNECTION=database`). When the web server and queue worker run
+on separate hosts or containers, Redis can be used instead by setting `QUEUE_CONNECTION=redis` and the `REDIS_*`
+settings. In that case `CACHE_DRIVER` should also be set to `redis`, because the job rate limiter uses cache locks
+that need to be shared between the web server and the worker(s). The PHP Redis extension (`phpredis`) is required for this.
+
+`QUEUE_RETRY_AFTER` (default: 660) sets the number of seconds after which a job that is still being processed is
+considered stuck and released back onto the queue. It should be larger than the longest job timeout, otherwise long-running
+jobs can be queued twice.
 
 ## Env settings
 
@@ -99,18 +64,4 @@ If you manually create a database for testing its name, user credentials etc. ha
 
 More information about testing in Laravel can be found [here](https://laravel.com/docs/12.x/testing).
 
-## Frontend
 
-### Developement
-
-```
-npm run dev
-```
-
-### Builds
-
-```
-npm run build
-```
-
-## Composer
