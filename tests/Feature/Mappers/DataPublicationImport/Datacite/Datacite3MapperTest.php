@@ -159,13 +159,16 @@ class Datacite3MapperTest extends TestCase
 
     public function test_publication_year_mapping()
     {
-        $dataciteMetadata = new DataCite3Faker()->populateRandom()->toArray();
+        $dataciteMetadata = new DataCite3Faker()->setAttribute(
+            'publicationYear', '2023'
+        )->toArray();
+
         $dataPublication = new DataPublication();
         $mapper = new Datacite3Mapper();
 
         $dataPublication = $mapper->mapPublicationYear($dataciteMetadata, $dataPublication);
 
-        $this->assertEquals($dataciteMetadata['data']['attributes']['publicationYear'], $dataPublication->publication_year);
+        $this->assertEquals(2023, $dataPublication->publication_year);
     }
 
     public function test_map_alternate_identifiers()
