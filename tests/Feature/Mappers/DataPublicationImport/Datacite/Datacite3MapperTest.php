@@ -308,35 +308,66 @@ class Datacite3MapperTest extends TestCase
 
     public function test_map_creators()
     {
-        $dataciteMetadata = new DataCite3Faker()->populateRandom()->toArray();
+        $dataciteMetadata = new DataCite3Faker()->setAttribute(
+            'creators', [
+                [
+                    'name' => 'Garcia, Sofia',
+                    'nameType' =>  'Personal',
+                    'givenName' => 'Sofia',
+                    'familyName' => 'Garcia',
+                    'affiliation' => [
+                        'Utrecht University',
+                        'University of Science and Technology'
+                    ],
+                    'nameIdentifiers' => [
+                        [
+                            'schemeUri' => 'https://orcid.org',
+                            'nameIdentifier' => 'https://orcid.org/0000-0001-5727-2427',
+                            'nameIdentifierScheme' => 'ORCID'
+                        ]
+                    ]
+                ],
+                [
+                    'name' => 'California Digital Library',
+                    'nameType' => 'Organizational',
+                    'nameIdentifiers' => [
+                        [
+                            'schemeUri' => 'https://ror.org',
+                            'nameIdentifier' => 'https://ror.org/03yrm5c26',
+                            'nameIdentifierScheme' => 'ROR'
+                        ]
+                    ],
+                    'lang' => 'en'
+                ]
+            ]
+        )->toArray();
+
         $dataPublication = DataPublication::factory()->create();
         $mapper = new Datacite3Mapper();
 
         $dataPublication = $mapper->mapCreators($dataciteMetadata, $dataPublication);
 
-        $dataciteCreators = $dataciteMetadata['data']['attributes']['creators'];
+        $this->assertCount(2, $dataPublication->creators);
 
-        $this->assertCount(count($dataciteCreators), $dataPublication->creators);
+        $this->assertEquals($dataPublication->creators[0]->name, 'Garcia, Sofia');
+        $this->assertEquals($dataPublication->creators[0]->first_name, 'Sofia');
+        $this->assertEquals($dataPublication->creators[0]->last_name, 'Garcia');
+        $this->assertEquals($dataPublication->creators[0]->name_type, 'Personal');
+        $this->assertCount(2, $dataPublication->creators[0]->affiliations);
+        $this->assertEquals($dataPublication->creators[0]->affiliations[0]->name, 'Utrecht University');
+        $this->assertEquals($dataPublication->creators[0]->affiliations[1]->name, 'University of Science and Technology');
+        $this->assertCount(1, $dataPublication->creators[0]->nameIdentifiers);
+        $this->assertEquals($dataPublication->creators[0]->nameIdentifiers[0]->identifier, 'https://orcid.org/0000-0001-5727-2427');
+        $this->assertEquals($dataPublication->creators[0]->nameIdentifiers[0]->scheme, 'ORCID');
+        $this->assertEquals($dataPublication->creators[0]->nameIdentifiers[0]->uri, 'https://orcid.org');
 
-        for ($i = 0; $i < count($dataPublication->creators); $i++) {
-            $this->assertEquals($dataPublication->creators[$i]->name, $dataciteCreators[$i]['name']);
-            $this->assertEquals($dataPublication->creators[$i]->first_name, $dataciteCreators[$i]['givenName'] ?? '');
-            $this->assertEquals($dataPublication->creators[$i]->last_name, $dataciteCreators[$i]['familyName'] ?? '');
-            $this->assertEquals($dataPublication->creators[$i]->name_type, $dataciteCreators[$i]['nameType'] ?? '');
-
-            for ($j = 0; $j < count($dataPublication->creators[$i]->nameIdentifiers); $j++) {
-                $this->assertEquals($dataPublication->creators[$i]->nameIdentifiers[$j]->identifier, $dataciteCreators[$i]['nameIdentifiers'][$j]['nameIdentifier']);
-                $this->assertEquals($dataPublication->creators[$i]->nameIdentifiers[$j]->scheme, $dataciteCreators[$i]['nameIdentifiers'][$j]['nameIdentifierScheme']);
-                $this->assertEquals($dataPublication->creators[$i]->nameIdentifiers[$j]->uri, $dataciteCreators[$i]['nameIdentifiers'][$j]['schemeUri'] ?? '');
-            }
-
-            for ($j = 0; $j < count($dataPublication->creators[$i]->affiliations); $j++) {
-                $this->assertEquals($dataPublication->creators[$i]->affiliations[$j]->name, $dataciteCreators[$i]['affiliation'][$j]);
-                $this->assertEquals($dataPublication->creators[$i]->affiliations[$j]->identifier, '');
-                $this->assertEquals($dataPublication->creators[$i]->affiliations[$j]->scheme, '');
-                $this->assertEquals($dataPublication->creators[$i]->affiliations[$j]->uri, '');
-            }
-        }
+        $this->assertEquals($dataPublication->creators[1]->name, 'California Digital Library');
+        $this->assertEquals($dataPublication->creators[1]->name_type, 'Organizational');
+        $this->assertCount(0, $dataPublication->creators[1]->affiliations);
+        $this->assertCount(1, $dataPublication->creators[1]->nameIdentifiers);
+        $this->assertEquals($dataPublication->creators[1]->nameIdentifiers[0]->identifier, 'https://ror.org/03yrm5c26');
+        $this->assertEquals($dataPublication->creators[1]->nameIdentifiers[0]->scheme, 'ROR');
+        $this->assertEquals($dataPublication->creators[1]->nameIdentifiers[0]->uri, 'https://ror.org');
     }
 
     public function test_map_version()
