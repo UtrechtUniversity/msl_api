@@ -263,21 +263,33 @@ class Datacite3MapperTest extends TestCase
 
     public function test_map_dates()
     {
-        $dataciteMetadata = new DataCite3Faker()->populateRandom()->toArray();
+        $dataciteMetadata = new DataCite3Faker()->setAttribute(
+            'dates', [
+                [
+                    'date' => '2022-08-01',
+                    'dateType'  => 'Issued',
+                ],
+                [
+                    'date' =>  '2020-01-01',
+                    'dateType' => 'Other',
+                    'dateInformation' => 'Conceptualized'
+                ]
+            ]
+        )->toArray();
+
         $dataPublication = DataPublication::factory()->create();
         $mapper = new Datacite3Mapper();
 
         $dataPublication = $mapper->mapDates($dataciteMetadata, $dataPublication);
 
-        $dataciteDates = $dataciteMetadata['data']['attributes']['dates'];
+        $this->assertCount(2, $dataPublication->dates);
 
-        $this->assertCount(count($dataciteDates), $dataPublication->dates);
+        $this->assertEquals($dataPublication->dates[0]->date, '2022-08-01');
+        $this->assertEquals($dataPublication->dates[0]->type, 'Issued');
 
-        for ($i = 0; $i < count($dataPublication->dates); $i++) {
-            $this->assertEquals($dataPublication->dates[$i]->date, $dataciteDates[$i]['date']);
-            $this->assertEquals($dataPublication->dates[$i]->type, $dataciteDates[$i]['dateType'] ?? '');
-            $this->assertEquals($dataPublication->dates[$i]->information, $dataciteDates[$i]['dateInformation'] ?? '');
-        }
+        $this->assertEquals($dataPublication->dates[1]->date, '2020-01-01');
+        $this->assertEquals($dataPublication->dates[1]->type, 'Other');
+        $this->assertEquals($dataPublication->dates[1]->information, 'Conceptualized');
     }
 
     public function test_map_publishers()
