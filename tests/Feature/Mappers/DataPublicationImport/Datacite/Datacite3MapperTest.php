@@ -491,18 +491,18 @@ class Datacite3MapperTest extends TestCase
 
     public function test_map_formats()
     {
-        $dataciteMetadata = new DataCite3Faker()->populateRandom()->toArray();
+        $dataciteMetadata = new DataCite3Faker()->setAttribute(
+            'formats', [
+                "application/xml"
+            ]
+        )->toArray();
+
         $dataPublication = DataPublication::factory()->create();
         $mapper = new Datacite3Mapper();
 
         $dataPublication = $mapper->mapFormats($dataciteMetadata, $dataPublication);
 
-        $dataciteFormats = $dataciteMetadata['data']['attributes']['formats'];
-
-        $this->assertCount(count($dataciteFormats), $dataPublication->formats);
-
-        for ($i = 0; $i < count($dataPublication->formats); $i++) {
-            $this->assertEquals($dataPublication->formats[$i]->format, $dataciteFormats[$i]);
-        }
+        $this->assertCount(1, $dataPublication->formats);
+        $this->assertEquals($dataPublication->formats[0]->format, "application/xml");
     }
 }
