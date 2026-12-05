@@ -372,13 +372,16 @@ class Datacite3MapperTest extends TestCase
 
     public function test_map_version()
     {
-        $dataciteMetadata = new DataCite3Faker()->populateRandom()->toArray();
+        $dataciteMetadata = new DataCite3Faker()->setAttribute(
+            'version', '1.0'
+        )->toArray();
+
         $dataPublication = new DataPublication();
         $mapper = new Datacite3Mapper();
 
         $dataPublication = $mapper->mapVersion($dataciteMetadata, $dataPublication);
 
-        $this->assertEquals($dataPublication->datacite_version, $dataciteMetadata['data']['attributes']['version']);
+        $this->assertEquals($dataPublication->datacite_version, '1.0');
     }
 
     public function test_map_resource_types()

@@ -443,13 +443,16 @@ class Datacite4MapperTest extends TestCase
 
     public function test_map_version()
     {
-        $dataciteMetadata = new DataCite4Faker()->populateRandom()->toArray();
+        $dataciteMetadata = new DataCite4Faker()->setAttribute(
+            'version', '1.0'
+        )->toArray();
+
         $dataPublication = new DataPublication();
         $mapper = new Datacite4Mapper();
 
         $dataPublication = $mapper->mapVersion($dataciteMetadata, $dataPublication);
 
-        $this->assertEquals($dataPublication->datacite_version, $dataciteMetadata['data']['attributes']['version']);
+        $this->assertEquals($dataPublication->datacite_version, '1.0');
     }
 
     public function test_map_resource_types()
