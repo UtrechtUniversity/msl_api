@@ -457,14 +457,20 @@ class Datacite4MapperTest extends TestCase
 
     public function test_map_resource_types()
     {
-        $dataciteMetadata = new DataCite4Faker()->populateRandom()->toArray();
+        $dataciteMetadata = new DataCite4Faker()->setAttribute(
+            'types', [
+                'resourceType' => 'Census Data',
+                'resourceTypeGeneral' => 'Dataset'
+            ]
+        )->toArray();
+
         $dataPublication = new DataPublication();
         $mapper = new Datacite4Mapper();
 
         $dataPublication = $mapper->mapResourceTypes($dataciteMetadata, $dataPublication);
 
-        $this->assertEquals($dataPublication->resource_type, $dataciteMetadata['data']['attributes']['types']['resourceType']);
-        $this->assertEquals($dataPublication->resource_type_general, $dataciteMetadata['data']['attributes']['types']['resourceTypeGeneral']);
+        $this->assertEquals($dataPublication->resource_type, 'Census Data');
+        $this->assertEquals($dataPublication->resource_type_general, 'Dataset');
     }
 
     public function test_map_contributors()
