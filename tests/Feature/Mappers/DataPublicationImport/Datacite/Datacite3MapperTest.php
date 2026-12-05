@@ -249,13 +249,16 @@ class Datacite3MapperTest extends TestCase
 
     public function test_map_language()
     {
-        $dataciteMetadata = new DataCite3Faker()->populateRandom()->toArray();
+        $dataciteMetadata = new DataCite3Faker()->setAttribute(
+            'language', 'en'
+        )->toArray();
+
         $dataPublication = new DataPublication();
         $mapper = new Datacite3Mapper();
 
         $dataPublication = $mapper->mapLanguage($dataciteMetadata, $dataPublication);
 
-        $this->assertEquals($dataciteMetadata['data']['attributes']['language'], $dataPublication->language);
+        $this->assertEquals('en', $dataPublication->language);
     }
 
     public function test_map_dates()
