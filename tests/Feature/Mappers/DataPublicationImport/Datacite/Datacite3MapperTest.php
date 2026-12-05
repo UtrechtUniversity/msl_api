@@ -505,4 +505,51 @@ class Datacite3MapperTest extends TestCase
         $this->assertCount(1, $dataPublication->formats);
         $this->assertEquals($dataPublication->formats[0]->format, "application/xml");
     }
+
+    public function test_map_subjects()
+    {
+        $dataciteMetadata = new DataCite3Faker()->setAttribute(
+            'subjects', [
+                [
+                    'subject' => 'Climate change mitigation',
+                    'schemeUri' => 'https://id.loc.gov/authorities/subjects.html',
+                    'valueUri' => 'https://id.loc.gov/authorities/subjects/sh2009009655.html',
+                    'subjectScheme' => 'Library of Congress Subject Headings (LCSH)',
+                    'lang' => 'en'
+                ],
+                [
+                    'subject' => 'Climate change processes',
+                    'schemeUri' => 'https://www.abs.gov.au/statistics/classifications/australian-and-new-zealand-standard-research-classification-anzsrc',
+                    'valueUri' => 'https://id.loc.gov/authorities/subjects/sh2009009655.html',
+                    'subjectScheme' => 'ANZSRC Fields of Research',
+                    'classificationCode' => '370201',
+                    'lang' => 'en'
+                ],
+                [
+                    'subject' => 'Keyword 1',
+                ]
+            ]
+        )->toArray();
+
+        $dataPublication = DataPublication::factory()->create();
+        $mapper = new Datacite3Mapper();
+
+        $dataPublication = $mapper->mapSubjects($dataciteMetadata, $dataPublication);
+
+        $this->assertCount(3, $dataPublication->subjects);
+
+        $this->assertEquals($dataPublication->subjects[0]->subject, 'Climate change mitigation');
+        $this->assertEquals($dataPublication->subjects[0]->scheme_uri, 'https://id.loc.gov/authorities/subjects.html');
+        $this->assertEquals($dataPublication->subjects[0]->value_uri, 'https://id.loc.gov/authorities/subjects/sh2009009655.html');
+        $this->assertEquals($dataPublication->subjects[0]->subject_scheme, 'Library of Congress Subject Headings (LCSH)');
+        $this->assertEquals($dataPublication->subjects[0]->classification_code, '');
+
+        $this->assertEquals($dataPublication->subjects[1]->subject, 'Climate change processes');
+        $this->assertEquals($dataPublication->subjects[1]->scheme_uri, 'https://www.abs.gov.au/statistics/classifications/australian-and-new-zealand-standard-research-classification-anzsrc');
+        $this->assertEquals($dataPublication->subjects[1]->value_uri, 'https://id.loc.gov/authorities/subjects/sh2009009655.html');
+        $this->assertEquals($dataPublication->subjects[1]->subject_scheme, 'ANZSRC Fields of Research');
+        $this->assertEquals($dataPublication->subjects[1]->classification_code, '370201');
+
+        $this->assertEquals($dataPublication->subjects[2]->subject, 'Keyword 1');
+    }
 }

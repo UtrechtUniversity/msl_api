@@ -36,8 +36,8 @@ class Datacite4Mapper implements MapperInterface
         $dataPublication = $this->mapContributors($metadata, $dataPublication);
         $dataPublication = $this->mapSizes($metadata, $dataPublication);
         $dataPublication = $this->mapFormats($metadata, $dataPublication);
-        /*
         $dataPublication = $this->mapSubjects($metadata, $dataPublication);
+        /*
         $dataPublication = $this->mapGeolocations($metadata, $dataPublication);
         */
 
@@ -567,25 +567,23 @@ class Datacite4Mapper implements MapperInterface
         return $dataPublication;
     }
 
-    public function mapSubjects(array $metadata, DataPublication $dataset): DataPublication
+    public function mapSubjects(array $metadata, DataPublication $dataPublication): DataPublication
     {
         $subjects = $metadata['data']['attributes']['subjects'];
 
         if (count($subjects) > 0) {
             foreach ($subjects as $subject) {
-                $tag = new Tag(
-                    $subject['subject'],
-                    (isset($subject['schemeUri']) ? $subject['schemeUri'] : ''),
-                    (isset($subject['valueUri']) ? $subject['valueUri'] : ''),
-                    (isset($subject['subjectScheme']) ? $subject['subjectScheme'] : ''),
-                    (isset($subject['classificationCode']) ? $subject['classificationCode'] : ''),
-                );
-
-                $dataset->addTag($tag);
+                $dataPublication->subjects()->create([
+                    'subject' => $subject['subject'],
+                    'scheme_uri' => $subject['schemeUri'] ?? '',
+                    'value_uri' => $subject['valueUri'] ?? '',
+                    'subject_scheme' => $subject['subjectScheme'] ?? '',
+                    'classification_code' => $subject['classificationCode'] ?? '',
+                ]);
             }
         }
 
-        return $dataset;
+        return $dataPublication;
     }
 
     public function mapGeolocations(array $metadata, DataPublication $dataset): DataPublication
