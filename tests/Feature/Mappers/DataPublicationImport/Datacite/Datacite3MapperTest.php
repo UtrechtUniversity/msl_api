@@ -472,19 +472,21 @@ class Datacite3MapperTest extends TestCase
 
     public function test_map_sizes()
     {
-        $dataciteMetadata = new DataCite3Faker()->populateRandom()->toArray();
+        $dataciteMetadata = new DataCite3Faker()->setAttribute(
+            'sizes', [
+                '15 pages',
+                '1 MB'
+            ]
+        )->toArray();
+
         $dataPublication = DataPublication::factory()->create();
         $mapper = new Datacite3Mapper();
 
         $dataPublication = $mapper->mapSizes($dataciteMetadata, $dataPublication);
 
-        $dataciteSizes = $dataciteMetadata['data']['attributes']['sizes'];
-
-        $this->assertCount(count($dataciteSizes), $dataPublication->sizes);
-
-        for ($i = 0; $i < count($dataPublication->sizes); $i++) {
-            $this->assertEquals($dataPublication->sizes[$i]->size, $dataciteSizes[$i]);
-        }
+        $this->assertCount(2, $dataPublication->sizes);
+        $this->assertEquals($dataPublication->sizes[0]->size, '15 pages');
+        $this->assertEquals($dataPublication->sizes[1]->size, '1 MB');
     }
 
     public function test_map_formats()
