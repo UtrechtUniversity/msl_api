@@ -294,13 +294,16 @@ class Datacite3MapperTest extends TestCase
 
     public function test_map_publishers()
     {
-        $dataciteMetadata = new DataCite3Faker()->populateRandom()->toArray();
+        $dataciteMetadata = new DataCite3Faker()->setAttribute(
+            'publisher', 'University of Science and Technology'
+        )->toArray();
+
         $dataPublication = new DataPublication();
         $mapper = new Datacite3Mapper();
 
         $dataPublication = $mapper->mapPublishers($dataciteMetadata, $dataPublication);
 
-        $this->assertEquals($dataciteMetadata['data']['attributes']['publisher'], $dataPublication->publisher);
+        $this->assertEquals('University of Science and Technology', $dataPublication->publisher);
     }
 
     public function test_map_creators()

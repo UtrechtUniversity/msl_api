@@ -338,21 +338,36 @@ class Datacite4MapperTest extends TestCase
         $this->assertEquals($dataPublication->dates[1]->information, 'Conceptualized');
     }
 
-    public function test_map_publishers()
+    public function test_map_publishers_simple()
     {
-        $dataciteMetadata = new DataCite4Faker()->populateRandom()->toArray();
+        $dataciteMetadata = new DataCite4Faker()->setAttribute(
+            'publisher', 'University of Science and Technology'
+        )->toArray();
+
         $dataPublication = new DataPublication();
         $mapper = new Datacite4Mapper();
 
         $dataPublication = $mapper->mapPublishers($dataciteMetadata, $dataPublication);
 
-        if(is_array($dataciteMetadata['data']['attributes']['publisher'])) {
-            $datacitePublisherName = $dataciteMetadata['data']['attributes']['publisher']['name'];
-        } else {
-            $datacitePublisherName = $dataciteMetadata['data']['attributes']['publisher'];
-        }
+        $this->assertEquals('University of Science and Technology', $dataPublication->publisher);
+    }
 
-        $this->assertEquals($dataPublication->publisher, $datacitePublisherName);
+    public function test_map_publishers_object()
+    {
+        $dataciteMetadata = new DataCite4Faker()->setAttribute(
+            'publisher', [
+                'name' => 'University of Science and Technology 2',
+                'nameIdentifier' => 'https://doi.org/10.1234/5678',
+                'nameIdentifierScheme' => 'DOI'
+            ]
+        )->toArray();
+
+        $dataPublication = new DataPublication();
+        $mapper = new Datacite4Mapper();
+
+        $dataPublication = $mapper->mapPublishers($dataciteMetadata, $dataPublication);
+
+        $this->assertEquals('University of Science and Technology 2', $dataPublication->publisher);
     }
 
     public function test_map_creators()
