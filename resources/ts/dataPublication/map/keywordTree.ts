@@ -257,7 +257,7 @@ export class KeywordTree {
                     displayName,
                 });
 
-                this.clearSearchFiltersAfterSelection(data.instance);
+                this.clearSearchTreeField(data.instance);
             } else if (e.type == "uncheck_node") {
                 await this.onTreeKeywordFilterRemove({
                     id: getIdForTreeKeyword({ name, value }),
@@ -558,11 +558,10 @@ export class KeywordTree {
         this.interpretedTree.show();
         this.originalTree.hide();
     }
-    // todo think about renaming, remove after selection ?
-    // todo if we could use another function for this, let's do it and have a specific argument
-    //todo add a comment
-
-    private clearSearchFiltersAfterSelection(tree: JSTree) {
+    /**
+     * Clears the search bar used to find a specific keyword in the tree.
+     */
+    private clearSearchTreeField(tree: JSTree) {
         // we have to make sure that opened nodes remain open,
         // after clear_search closes all nodes
         const openNodes = tree
