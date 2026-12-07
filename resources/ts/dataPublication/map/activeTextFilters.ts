@@ -101,7 +101,7 @@ export class ActiveTextFilters {
 
     public removeAllActiveTextFilters() {
         this.hasActiveTextFilters = false;
-        this.resetAppliedTextFilterContainer();
+        this.resetActiveTextFilterContainer();
     }
 
     public removeActiveTextFilter({ id }: { id: string }): void {
@@ -119,7 +119,7 @@ export class ActiveTextFilters {
         return { displayNameForUI: opts.displayName };
     }
 
-    private resetAppliedTextFilterContainer() {
+    private resetActiveTextFilterContainer() {
         this.removeBin.hidden = true;
         this.activeFilterContainer.innerHTML = NO_FILTER_ELEMENT;
     }
