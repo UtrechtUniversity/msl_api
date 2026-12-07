@@ -6,6 +6,9 @@ import {
 import type { Paginator } from "../../types/map/components";
 import { LEFT_ARROW_ICON, RIGHT_ARROW_ICON } from "./icons";
 
+/**
+ * In this component, we handle pagination of result list. This is a separate component, to decrease complexity.
+ */
 export class Pagination {
     paginateElement: HTMLElement;
     paginator: Paginator | null = null;

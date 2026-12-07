@@ -1,18 +1,21 @@
 import { getElementByIdOrThrow } from "../../assertions";
 import type { Paginator } from "../../types/map/components";
 
+/**
+ * This component is about data publication total count and current page's number of results.
+ */
 export class ResultsMetadata {
     resultsMetadataElement: HTMLElement;
     totalCount: HTMLParagraphElement;
     currentCount: HTMLParagraphElement;
     constructor() {
         this.resultsMetadataElement = getElementByIdOrThrow("results-metadata");
-        this.totalCount = this.createElement("total-count");
-        this.currentCount = this.createElement("current-count");
+        this.totalCount = this.createMetadataElement("total-count");
+        this.currentCount = this.createMetadataElement("current-count");
         this.setDefaultState();
     }
 
-    private createElement(name: string): HTMLParagraphElement {
+    private createMetadataElement(name: string): HTMLParagraphElement {
         const metadataElement = document.createElement("p");
         metadataElement.className = "metadata-text";
         const divElement = document.createElement("div");
