@@ -550,7 +550,7 @@ class Datacite3Mapper implements MapperInterface
         return $dataPublication;
     }
 
-    public function mapGeolocations(array $metadata, DataPublication $dataset): DataPublication
+    public function mapGeolocations(array $metadata, DataPublication $dataPublication): DataPublication
     {
         $geoData = $metadata['data']['attributes']['geoLocations'];
 

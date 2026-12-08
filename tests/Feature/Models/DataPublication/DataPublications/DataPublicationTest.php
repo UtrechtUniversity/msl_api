@@ -13,6 +13,7 @@ use App\Models\DataPublication\EnrichedKeyword;
 use App\Models\DataPublication\File;
 use App\Models\DataPublication\Format;
 use App\Models\DataPublication\FundingReference;
+use App\Models\DataPublication\Location;
 use App\Models\DataPublication\RelatedIdentifier;
 use App\Models\DataPublication\Right;
 use App\Models\DataPublication\Size;
@@ -187,5 +188,14 @@ class DataPublicationTest extends TestCase
             ->create();
 
         $this->assertCount(14, $dataPublication->files);
+    }
+
+    public function test_locations_relation()
+    {
+        $dataPublication = DataPublication::factory()
+            ->has(Location::factory()->count(2))
+            ->create();
+
+        $this->assertCount(2, $dataPublication->locations);
     }
 }

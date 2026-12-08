@@ -552,4 +552,25 @@ class Datacite3MapperTest extends TestCase
 
         $this->assertEquals($dataPublication->subjects[2]->subject, 'Keyword 1');
     }
+
+    public function test_map_geo_locations()
+    {
+        $dataciteMetadata = new DataCite3Faker()->setAttribute(
+            'geoLocations', [
+                [
+                    'geoLocationPlace' => 'New York',
+                    'geoLocationPoint' => [
+                        'geoLocationPointLatitude' => '40.7128',
+                        'geoLocationPointLongitude' => '-74.0060'
+                    ]
+                ]
+            ]
+        )->toArray();
+
+        $dataPublication = DataPublication::factory()->create();
+        $mapper = new Datacite3Mapper();
+
+        $dataPublication = $mapper->mapGeolocations($dataciteMetadata, $dataPublication);
+
+    }
 }

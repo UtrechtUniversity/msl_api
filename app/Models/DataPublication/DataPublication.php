@@ -121,4 +121,9 @@ class DataPublication extends Model
     {
         return $this->hasMany(File::class);
     }
+
+    public function locations(): hasMany
+    {
+        return $this->hasMany(Location::class);
+    }
 }
