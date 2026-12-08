@@ -21,4 +21,4 @@ Artisan::command('inspire', function () {
 
 
 
-Schedule::command('horizon:snapshot')->everyTenSeconds();
+Schedule::command('horizon:snapshot')->everyFiveMinutes();
