@@ -9,7 +9,13 @@ This repository contains the code for the [EPOS MSL data catalogue](https://epos
 
 This project uses queued jobs for several tasks like importing data publications and retrieving lab information. To run the queue processor use the following command:
 ```
-php artisan queue:work  --rest=1 --tries=3 --timeout=300
+php artisan horizon
+```
+
+In order to run the scheduler, for gathering horizon snapshots, you can run the following command:
+
+```
+php artisan scheduler:work
 ```
 
 By default, jobs are stored in the database (`QUEUE_CONNECTION=database`). When the web server and queue worker run
