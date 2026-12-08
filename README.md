@@ -12,7 +12,7 @@ This project uses queued jobs for several tasks like importing data publications
 php artisan horizon
 ```
 
-In order to run the scheduler, for gathering horizon snapshots, you can run the following command:
+In order to run the scheduler to gather horizon snapshots, you can run the following command:
 
 ```
 php artisan scheduler:work
