@@ -37,6 +37,7 @@ class FeatureCollection implements JsonSerializable
         //   "type": "FeatureCollection",
         //   "features": [...]
         // }
+
         $type = $json['type'];
         if ($type !== 'FeatureCollection') {
             throw new Exception(

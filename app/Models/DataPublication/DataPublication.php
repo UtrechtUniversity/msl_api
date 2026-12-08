@@ -2,6 +2,7 @@
 
 namespace App\Models\DataPublication;
 
+use App\Casts\FeatureCollectionCast;
 use App\Models\DataRepository;
 use App\Models\Keyword;
 use App\Models\SubDomain;
@@ -28,6 +29,13 @@ class DataPublication extends Model
         'publisher',
         'citation',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'feature_collection' => FeatureCollectionCast::class,
+        ];
+    }
 
     public function dataRepository(): BelongsTo
     {

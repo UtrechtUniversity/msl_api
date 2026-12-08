@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Models\DataPublication\DataPublications;
 
+use App\GeoJson\Feature\FeatureCollection;
 use App\Models\DataPublication\AlternateIdentifier;
 use App\Models\DataPublication\Contributor;
 use App\Models\DataPublication\Creator;
@@ -25,6 +26,17 @@ use Tests\TestCase;
 class DataPublicationTest extends TestCase
 {
     use refreshDatabase;
+
+    public function test_feature_collection_cast()
+    {
+        $dataPublication = DataPublication::factory()->create(
+            [
+                'feature_collection' => new FeatureCollection()
+            ]
+        );
+
+        $this->assertInstanceOf(FeatureCollection::class, $dataPublication->feature_collection);
+    }
 
     public function test_data_repository_relation()
     {

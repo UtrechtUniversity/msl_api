@@ -27,7 +27,7 @@ class DataPublicationFactory extends Factory
             'datacite_version' => $this->faker->randomElement(['1.0', '']),
             'publisher' => $this->faker->company,
             'citation' => $this->faker->sentence,
-            'geojson_feature_collection' => $this->faker->randomElement([null, '{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[6.69136,53.3235]},"properties":{"name":""}}]}']),
+            'feature_collection' => null,
             'data_repository_id' => DataRepository::factory(),
         ];
     }
