@@ -3,6 +3,9 @@
 namespace Feature\Mappers\DataPublicationImport\Datacite;
 
 use App\Faker\DataCite4Faker;
+use App\GeoJson\Feature\FeatureCollection;
+use App\GeoJson\Geometry\Point;
+use App\GeoJson\Geometry\Polygon;
 use App\Mappers\DataPublicationImport\Datacite\Datacite4Mapper;
 use App\Models\DataPublication\DataPublication;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -629,5 +632,150 @@ class Datacite4MapperTest extends TestCase
         $this->assertEquals($dataPublication->subjects[1]->classification_code, '370201');
 
         $this->assertEquals($dataPublication->subjects[2]->subject, 'Keyword 1');
+    }
+
+    public function test_map_geo_locations_point()
+    {
+        $dataciteMetadata = new DataCite4Faker()->setAttribute(
+            'geoLocations', [
+                [
+                    'geoLocationPlace' => 'New York',
+                    'geoLocationPoint' => [
+                        'pointLatitude' => 40.7128,
+                        'pointLongitude' => -74.0060
+                    ]
+                ]
+            ]
+        )->toArray();
+
+        $dataPublication = DataPublication::factory()->create();
+        $mapper = new Datacite4Mapper();
+
+        $dataPublication = $mapper->mapGeolocations($dataciteMetadata, $dataPublication);
+
+        $this->assertEquals($dataPublication->locations[0]->name, 'New York');
+        $this->assertInstanceOf(FeatureCollection::class, $dataPublication->feature_collection);
+        $this->assertInstanceOf(Point::class, $dataPublication->feature_collection->features[0]->geometry);
+        $this->assertEquals($dataPublication->feature_collection->features[0]->geometry->x, '-74.0060');
+        $this->assertEquals($dataPublication->feature_collection->features[0]->geometry->y, '40.7128');
+
+        $this->assertEquals($dataPublication->surface_area, 0);
+    }
+
+    public function test_map_geo_locations_box()
+    {
+        $dataciteMetadata = new DataCite4Faker()->setAttribute(
+            'geoLocations', [
+                [
+                    'geoLocationBox' => [
+                        'eastBoundLongitude' =>  100,
+                        'northBoundLatitude' => 50.28,
+                        'southBoundLatitude' => 25.24,
+                        'westBoundLongitude' => 125
+                    ]
+                ]
+            ]
+        )->toArray();
+
+        $dataPublication = DataPublication::factory()->create();
+        $mapper = new Datacite4Mapper();
+
+        $dataPublication = $mapper->mapGeolocations($dataciteMetadata, $dataPublication);
+
+        $this->assertInstanceOf(FeatureCollection::class, $dataPublication->feature_collection);
+        $this->assertInstanceOf(Polygon::class, $dataPublication->feature_collection->features[0]->geometry);
+
+        $this->assertEquals($dataPublication->feature_collection->features[0]->geometry->points[0]->x, 125.0);
+        $this->assertEquals($dataPublication->feature_collection->features[0]->geometry->points[0]->y, 50.28);
+
+        $this->assertEquals($dataPublication->feature_collection->features[0]->geometry->points[1]->x, 125.0);
+        $this->assertEquals($dataPublication->feature_collection->features[0]->geometry->points[1]->y, 25.24);
+
+        $this->assertEquals($dataPublication->feature_collection->features[0]->geometry->points[2]->x, 100.0);
+        $this->assertEquals($dataPublication->feature_collection->features[0]->geometry->points[2]->y, 25.24);
+
+        $this->assertEquals($dataPublication->feature_collection->features[0]->geometry->points[3]->x, 100.0);
+        $this->assertEquals($dataPublication->feature_collection->features[0]->geometry->points[3]->y, 50.28);
+
+        $this->assertEquals($dataPublication->feature_collection->features[0]->geometry->points[4]->x, 125.0);
+        $this->assertEquals($dataPublication->feature_collection->features[0]->geometry->points[4]->y, 50.28);
+
+        $this->assertEquals($dataPublication->surface_area, 62600);
+    }
+
+    public function test_map_geo_locations_polygon()
+    {
+        $dataciteMetadata = new DataCite4Faker()->setAttribute(
+            'geoLocations', [
+                [
+                    'geoLocationPlace' => 'Triangle Park, Vancouver, British Columbia, Canada',
+                    'geoLocationPolygon' => [
+                        [
+                            'polygonPoint' => [
+                                "pointLatitude" => 49.27221864484867,
+                                "pointLongitude" => -123.10816711373577
+                            ]
+                        ],
+                        [
+                            'polygonPoint' => [
+                                'pointLatitude' => 49.27221277624654,
+                                'pointLongitude' => -123.1079152171403
+                            ]
+                        ],
+                        [
+                            'polygonPoint' => [
+                                'pointLatitude' => 49.271782397943014,
+                                'pointLongitude' => -123.10793993417674
+                            ]
+                        ],
+                        [
+                            'polygonPoint' => [
+                                'pointLatitude' => 49.27178389083912,
+                                'pointLongitude' => -123.10797492052856
+                            ]
+                        ],
+                        [
+                            'polygonPoint' => [
+                                'pointLatitude' => 49.27221864484867,
+                                'pointLongitude' => -123.10816711373577
+                            ]
+                        ],
+                        [
+                            'inPolygonPoint' => [
+                                'pointLatitude' => 49.272001,
+                                'pointLongitude' => -123.108041
+                            ]
+                        ]
+                    ]
+                ]
+            ]
+        )->toArray();
+
+        $dataPublication = DataPublication::factory()->create();
+        $mapper = new Datacite4Mapper();
+
+        $dataPublication = $mapper->mapGeolocations($dataciteMetadata, $dataPublication);
+
+        $this->assertEquals($dataPublication->locations[0]->name, 'Triangle Park, Vancouver, British Columbia, Canada');
+
+        $this->assertInstanceOf(FeatureCollection::class, $dataPublication->feature_collection);
+        $this->assertInstanceOf(Polygon::class, $dataPublication->feature_collection->features[0]->geometry);
+
+        $this->assertEquals($dataPublication->feature_collection->features[0]->geometry->points[0]->x, -123.10816711373577);
+        $this->assertEquals($dataPublication->feature_collection->features[0]->geometry->points[0]->y, 49.27221864484867);
+
+        $this->assertEquals($dataPublication->feature_collection->features[0]->geometry->points[1]->x, -123.1079152171403);
+        $this->assertEquals($dataPublication->feature_collection->features[0]->geometry->points[1]->y, 49.27221277624654);
+
+        $this->assertEquals($dataPublication->feature_collection->features[0]->geometry->points[2]->x, -123.10793993417674);
+        $this->assertEquals($dataPublication->feature_collection->features[0]->geometry->points[2]->y, 49.271782397943014);
+
+        $this->assertEquals($dataPublication->feature_collection->features[0]->geometry->points[3]->x, -123.10797492052856);
+        $this->assertEquals($dataPublication->feature_collection->features[0]->geometry->points[3]->y, 49.27178389083912);
+
+        $this->assertEquals($dataPublication->feature_collection->features[0]->geometry->points[4]->x, -123.10816711373577);
+        $this->assertEquals($dataPublication->feature_collection->features[0]->geometry->points[4]->y, 49.27221864484867);
+
+        $this->assertEquals($dataPublication->surface_area, 0);
     }
 }

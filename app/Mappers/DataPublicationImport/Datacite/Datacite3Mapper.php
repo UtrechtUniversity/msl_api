@@ -562,8 +562,13 @@ class Datacite3Mapper implements MapperInterface
         foreach ($geoData as $geoEntry) {
             $locationName = '';
             if (array_key_exists('geoLocationPlace', $geoEntry)) {
-                $dataset->addGeolocation($geoEntry['geoLocationPlace']);
-                $locationName = $geoEntry['geoLocationPlace'];
+                if( $geoEntry['geoLocationPlace'] !== '') {
+                    $dataPublication->locations()->create([
+                        'name' => $geoEntry['geoLocationPlace'],
+                    ]);
+                    //$dataset->addGeolocation($geoEntry['geoLocationPlace']);
+                    $locationName = $geoEntry['geoLocationPlace'];
+                }
             }
 
             foreach ($geoEntry as $key => $value) {
@@ -600,10 +605,12 @@ class Datacite3Mapper implements MapperInterface
                     $points = [];
 
                     foreach ($value as $point) {
-                        $points[] = new Point(
-                            (float) $point['polygonPoint']['pointLongitude'],
-                            (float) $point['polygonPoint']['pointLatitude']
-                        );
+                        if(isset($point['polygonPoint'])) {
+                            $points[] = new Point(
+                                (float)$point['polygonPoint']['pointLongitude'],
+                                (float)$point['polygonPoint']['pointLatitude']
+                            );
+                        }
                     }
 
                     $polygon = new Polygon($points);
@@ -619,26 +626,32 @@ class Datacite3Mapper implements MapperInterface
         }
 
         if (count($geometries) === 1) {
+            /*
             $dataset->addLocationToExtras(
                 json_encode($geometries[0])
             );
+            */
         } elseif (count($geometries) > 1) {
             $collection = new Collection($geometries);
+            /*
             $dataset->addLocationToExtras(
                 json_encode($collection)
             );
+            */
         }
 
         if (count($features) > 0) {
             $featureCollection = new FeatureCollection($features);
-            $dataset->msl_geojson_featurecollection = json_encode($featureCollection);
+            $dataPublication->feature_collection = $featureCollection;
+            //$dataset->msl_geojson_featurecollection = json_encode($featureCollection);
         }
 
         /**
          * Area calculated is just a rough proximation as projection is not taken into account
          */
-        $dataset->msl_surface_area = round($area * 100);
+        $dataPublication->surface_area = round($area * 100);
+        //$dataset->msl_surface_area = round($area * 100);
 
-        return $dataset;
+        return $dataPublication;
     }
 }
