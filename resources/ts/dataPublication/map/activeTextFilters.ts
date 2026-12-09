@@ -17,7 +17,7 @@ const NO_FILTER_ELEMENT =
 export class ActiveTextFilters {
     private hasActiveTextFilters = false;
     private removeBin: HTMLElement;
-    private activeFilterContainer: HTMLElement;
+    private activeTextFilterContainer: HTMLElement;
     private onActiveTreeKeywordFilterRemove: (opts: {
         id: string;
     }) => Promise<void> | void = throwWhenCallBackNotInitialized;
@@ -35,10 +35,10 @@ export class ActiveTextFilters {
         });
         this.removeBin = removeBin;
 
-        this.activeFilterContainer = getElementByIdOrThrow(
+        this.activeTextFilterContainer = getElementByIdOrThrow(
             "active-filter-container",
         );
-        this.activeFilterContainer.innerHTML = NO_FILTER_ELEMENT;
+        this.activeTextFilterContainer.innerHTML = NO_FILTER_ELEMENT;
     }
 
     public setHandlerfn({
@@ -80,7 +80,7 @@ export class ActiveTextFilters {
         id: string;
     }) {
         if (!this.hasActiveTextFilters)
-            this.activeFilterContainer.innerHTML = "";
+            this.activeTextFilterContainer.innerHTML = "";
 
         this.hasActiveTextFilters = true;
 
@@ -96,7 +96,7 @@ export class ActiveTextFilters {
                 : await this.onActiveFreeTextSearchQueryRemove({ id });
         });
 
-        this.activeFilterContainer.appendChild(element);
+        this.activeTextFilterContainer.appendChild(element);
     }
 
     public removeAllActiveTextFilters() {
@@ -121,7 +121,7 @@ export class ActiveTextFilters {
 
     private resetActiveTextFilterContainer() {
         this.removeBin.hidden = true;
-        this.activeFilterContainer.innerHTML = NO_FILTER_ELEMENT;
+        this.activeTextFilterContainer.innerHTML = NO_FILTER_ELEMENT;
     }
 }
 
