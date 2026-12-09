@@ -22,7 +22,7 @@ import {
     type FreeTextSearchQueryInfo,
     type TextFilters,
     type TreeKeywordInfo,
-} from "../../types/map/keywordFilters";
+} from "../../types/map/textFilters";
 import {
     getDefaultResultSetTab,
     KEYWORDS,

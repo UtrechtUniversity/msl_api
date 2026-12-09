@@ -7,7 +7,7 @@ import type { FacetItem, Facets } from "../../types/map/components";
 import type {
     TextFilters,
     TreeKeywordInfo,
-} from "../../types/map/keywordFilters";
+} from "../../types/map/textFilters";
 import { omit } from "lodash";
 
 const INTERPRETED = "interpreted" as const;

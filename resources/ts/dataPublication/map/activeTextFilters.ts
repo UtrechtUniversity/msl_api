@@ -9,7 +9,7 @@ import {
     type FreeTextSearchQueryInfoWithType,
     type KeywordType,
     type TreeKeywordAddInfoWithType,
-} from "../../types/map/keywordFilters";
+} from "../../types/map/textFilters";
 import { CLOSE_ICON } from "./icons";
 
 const NO_FILTER_ELEMENT =
