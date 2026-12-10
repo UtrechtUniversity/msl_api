@@ -212,24 +212,15 @@ return [
         ],
     ],
 
-    // 'environments' => [
-    //     'production' => [
-    //         'supervisor-1' => [
-    //             'maxProcesses' => 10,
-    //             'balanceMaxShift' => 1,
-    //             'balanceCooldown' => 3,
-    //             'tries' => 3
-    //         ],
-    //     ],
-
-    //     'local' => [
-    //         'supervisor-1' => [
-    //             'maxProcesses' => 3,
-    //              'tries' => 3
-
-    //         ],
-    //     ],
-    // ],
+    'environments' => [
+        '*' => [
+            'supervisor-1' => [
+                'timeout' => 300,
+                'tries' => 3,
+                'rest' => 1
+            ],
+        ],
+    ],
 
     /*
     |--------------------------------------------------------------------------
