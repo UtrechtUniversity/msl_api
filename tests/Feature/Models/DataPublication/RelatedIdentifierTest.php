@@ -1,22 +1,22 @@
 <?php
 
-namespace Tests\Feature\Models\DataPublication\DataPublications;
+namespace Models\DataPublication;
 
 use App\Models\DataPublication\DataPublication;
-use App\Models\DataPublication\Date;
+use App\Models\DataPublication\RelatedIdentifier;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-class DateTest extends TestCase
+class RelatedIdentifierTest extends TestCase
 {
     use RefreshDatabase;
 
     public function test_data_publication_relation()
     {
-        $date = Date::factory()
+        $relatedIdentifier = RelatedIdentifier::factory()
             ->for(DataPublication::factory())
             ->create();
 
-        $this->assertInstanceOf(DataPublication::class, $date->dataPublication);
+        $this->assertInstanceOf(DataPublication::class, $relatedIdentifier->dataPublication);
     }
 }

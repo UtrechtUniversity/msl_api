@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature\Models\DataPublication\DataPublications;
+namespace Models\DataPublication;
 
 use App\Models\DataPublication\Creator;
 use App\Models\DataPublication\DataPublication;

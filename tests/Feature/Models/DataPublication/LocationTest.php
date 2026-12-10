@@ -1,22 +1,22 @@
 <?php
 
-namespace Tests\Feature\Models\DataPublication\DataPublications;
+namespace Models\DataPublication;
 
 use App\Models\DataPublication\DataPublication;
-use App\Models\DataPublication\Right;
+use App\Models\DataPublication\Location;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-class RightTest extends TestCase
+class LocationTest extends TestCase
 {
     use RefreshDatabase;
 
     public function test_data_publication_relation()
     {
-        $right = Right::factory()
+        $location = Location::factory()
             ->for(DataPublication::factory())
             ->create();
 
-        $this->assertInstanceOf(DataPublication::class, $right->dataPublication);
+        $this->assertInstanceOf(DataPublication::class, $location->dataPublication);
     }
 }

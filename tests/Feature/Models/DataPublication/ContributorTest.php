@@ -1,7 +1,8 @@
 <?php
 
-namespace Tests\Feature\Models\DataPublication\DataPublications;
+namespace Models\DataPublication;
 
+use App\Enums\DataCite\ContributorType;
 use App\Models\DataPublication\Contributor;
 use App\Models\DataPublication\DataPublication;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -11,6 +12,14 @@ class ContributorTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_type_casting()
+    {
+        $contributor = Contributor::factory()->create([
+            'type' => 'DataManager',
+        ]);
+
+        $this->assertEquals(ContributorType::DataManager, $contributor->type);
+    }
     public function test_data_publication_relation()
     {
         $contributor = Contributor::factory()

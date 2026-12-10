@@ -1,22 +1,22 @@
 <?php
 
-namespace Tests\Feature\Models\DataPublication\DataPublications;
+namespace Models\DataPublication;
 
 use App\Models\DataPublication\DataPublication;
-use App\Models\DataPublication\Size;
+use App\Models\DataPublication\Date;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-class SizeTest extends TestCase
+class DateTest extends TestCase
 {
     use RefreshDatabase;
 
     public function test_data_publication_relation()
     {
-        $size = Size::factory()
+        $date = Date::factory()
             ->for(DataPublication::factory())
             ->create();
 
-        $this->assertInstanceOf(DataPublication::class, $size->dataPublication);
+        $this->assertInstanceOf(DataPublication::class, $date->dataPublication);
     }
 }

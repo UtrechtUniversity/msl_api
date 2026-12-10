@@ -2,6 +2,7 @@
 
 namespace App\Models\DataPublication;
 
+use App\Enums\DataCite\ContributorType;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -18,6 +19,13 @@ class Contributor extends Model
         'last_name',
         'name_type',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'type' => ContributorType::class,
+        ];
+    }
 
     public function dataPublication(): BelongsTo
     {

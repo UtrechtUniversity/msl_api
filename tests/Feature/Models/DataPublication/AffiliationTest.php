@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature\Models\DataPublication\DataPublications;
+namespace Models\DataPublication;
 
 use App\Models\DataPublication\Affiliation;
 use App\Models\DataPublication\Contributor;

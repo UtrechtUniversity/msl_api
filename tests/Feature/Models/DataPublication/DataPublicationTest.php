@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature\Models\DataPublication\DataPublications;
+namespace Models\DataPublication;
 
 use App\GeoJson\Feature\FeatureCollection;
 use App\Models\DataPublication\AlternateIdentifier;

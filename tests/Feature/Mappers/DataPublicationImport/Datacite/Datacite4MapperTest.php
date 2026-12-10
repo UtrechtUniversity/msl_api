@@ -2,6 +2,7 @@
 
 namespace Feature\Mappers\DataPublicationImport\Datacite;
 
+use App\Enums\DataCite\ContributorType;
 use App\Faker\DataCite4Faker;
 use App\GeoJson\Feature\FeatureCollection;
 use App\GeoJson\Geometry\Point;
@@ -494,7 +495,7 @@ class Datacite4MapperTest extends TestCase
                         ],
                         'Utrecht University'
                     ],
-                    'contributorType' => 'Data Collector',
+                    'contributorType' => 'DataCollector',
                     'nameIdentifiers' => [
                         [
                             'schemeUri' => 'https://orcid.org',
@@ -526,7 +527,7 @@ class Datacite4MapperTest extends TestCase
         $this->assertCount(2, $dataPublication->contributors);
 
         $this->assertEquals($dataPublication->contributors[0]->name, 'Garcia, Sofia');
-        $this->assertEquals($dataPublication->contributors[0]->type, 'Data Collector');
+        $this->assertEquals($dataPublication->contributors[0]->type, ContributorType::DataCollector);
         $this->assertEquals($dataPublication->contributors[0]->first_name, 'Sofia');
         $this->assertEquals($dataPublication->contributors[0]->last_name, 'Garcia');
         $this->assertEquals($dataPublication->contributors[0]->name_type, 'Personal');
@@ -542,7 +543,7 @@ class Datacite4MapperTest extends TestCase
         $this->assertEquals($dataPublication->contributors[0]->nameIdentifiers[0]->uri, 'https://orcid.org');
 
         $this->assertEquals($dataPublication->contributors[1]->name, 'California Digital Library');
-        $this->assertEquals($dataPublication->contributors[1]->type, 'HostingInstitution');
+        $this->assertEquals($dataPublication->contributors[1]->type, ContributorType::HostingInstitution);
         $this->assertEquals($dataPublication->contributors[1]->name_type, 'Organizational');
         $this->assertCount(0, $dataPublication->contributors[1]->affiliations);
         $this->assertCount(1, $dataPublication->contributors[1]->nameIdentifiers);
