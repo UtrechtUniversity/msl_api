@@ -37,9 +37,7 @@ class Datacite4Mapper implements MapperInterface
         $dataPublication = $this->mapSizes($metadata, $dataPublication);
         $dataPublication = $this->mapFormats($metadata, $dataPublication);
         $dataPublication = $this->mapSubjects($metadata, $dataPublication);
-        /*
         $dataPublication = $this->mapGeolocations($metadata, $dataPublication);
-        */
 
         return $dataPublication;
     }
