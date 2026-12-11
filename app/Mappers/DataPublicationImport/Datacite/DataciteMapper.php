@@ -27,14 +27,14 @@ class DataciteMapper implements MapperInterface
 
         $dataPublication = $mapper->map($metadata, $dataPublication);
 
-        // map aditional fields that are independed of the schema version
+        // map additional fields that are independent of the schema version
 
         // set data publication name
-        $dataPublication->name = $this->createDatasetNameFromDoi($dataPublication->msl_doi);
+        //$dataPublication->name = $this->createDatasetNameFromDoi($dataPublication->msl_doi);
 
         // get citation string
         $citationHelper = new DataciteCitationHelper;
-        $dataPublication->msl_citation = $citationHelper->getCitationString($dataPublication->msl_doi);
+        $dataPublication->citation = $citationHelper->getCitationString($dataPublication->doi);
 
         return $dataPublication;
     }
