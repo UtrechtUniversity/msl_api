@@ -4,6 +4,7 @@ namespace Feature\Mappers\DataPublicationImport\Datacite;
 
 use App\Enums\DataCite\ContributorType;
 use App\Enums\DataCite\DateType;
+use App\Enums\DataCite\DescriptionType;
 use App\Enums\DataCite\RelatedIdentifierType;
 use App\Enums\DataCite\RelationType;
 use App\Enums\DataCite\ResourceTypeGeneral;
@@ -94,9 +95,9 @@ class Datacite4MapperTest extends TestCase
         $dataPublication = $mapper->mapDescriptions($dataciteMetadata, $dataPublication);
 
         $this->assertEquals($dataPublication->descriptions[0]->description, 'Test Description 1');
-        $this->assertEquals($dataPublication->descriptions[0]->type, 'Abstract');
+        $this->assertEquals($dataPublication->descriptions[0]->type, DescriptionType::Abstract);
         $this->assertEquals($dataPublication->descriptions[1]->description, 'Test Description 2');
-        $this->assertEquals($dataPublication->descriptions[1]->type, 'Methods');
+        $this->assertEquals($dataPublication->descriptions[1]->type, DescriptionType::Methods);
     }
 
     public function test_map_descriptions_duplicate_types()
@@ -122,7 +123,7 @@ class Datacite4MapperTest extends TestCase
         $dataPublication = $mapper->mapDescriptions($dataciteMetadata, $dataPublication);
 
         $this->assertEquals($dataPublication->descriptions[0]->description, 'Test Description 2');
-        $this->assertEquals($dataPublication->descriptions[0]->type, 'Abstract');
+        $this->assertEquals($dataPublication->descriptions[0]->type, DescriptionType::Abstract);
         $this->assertCount(1, $dataPublication->descriptions);
     }
 

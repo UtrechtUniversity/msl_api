@@ -16,7 +16,7 @@ class DescriptionFactory extends Factory
             'description' => $this->faker->text,
             'annotated' => $this->faker->text,
             'language' => $this->faker->optional(0.5, '')->languageCode,
-            'type' => $this->faker->randomElement(['abstract', 'methods', 'series information', 'table of contents', 'other']),
+            'type' => $this->faker->randomElement(['Abstract', 'Methods', 'Other']),
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
         ];
