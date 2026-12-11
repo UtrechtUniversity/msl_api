@@ -3,6 +3,7 @@
 namespace Tests\Feature\Mappers\DataPublicationImport\Datacite;
 
 use App\Enums\DataCite\ContributorType;
+use App\Enums\DataCite\DateType;
 use App\Faker\DataCite3Faker;
 use App\GeoJson\Feature\FeatureCollection;
 use App\GeoJson\Geometry\Point;
@@ -289,10 +290,10 @@ class Datacite3MapperTest extends TestCase
         $this->assertCount(2, $dataPublication->dates);
 
         $this->assertEquals($dataPublication->dates[0]->date, '2022-08-01');
-        $this->assertEquals($dataPublication->dates[0]->type, 'Issued');
+        $this->assertEquals($dataPublication->dates[0]->type, DateType::Issued);
 
         $this->assertEquals($dataPublication->dates[1]->date, '2020-01-01');
-        $this->assertEquals($dataPublication->dates[1]->type, 'Other');
+        $this->assertEquals($dataPublication->dates[1]->type, Datetype::Other);
         $this->assertEquals($dataPublication->dates[1]->information, 'Conceptualized');
     }
 

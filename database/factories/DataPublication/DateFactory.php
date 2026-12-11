@@ -14,7 +14,7 @@ class DateFactory extends Factory
     {
         return [
             'date' => $this->faker->randomElement(['2022-01-01', '2004-03-02/2005-06-02', '']),
-            'type' => $this->faker->randomElement(['accepted', 'available', 'collected', 'created', 'issued', 'submitted', 'updated', '']),
+            'type' => $this->faker->randomElement(['Accepted', 'Available', 'Collected', 'Created']),
             'information' => $this->faker->optional(0.5, '')->word,
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
