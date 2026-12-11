@@ -5,6 +5,7 @@ namespace Tests\Feature\Mappers\DataPublicationImport\Datacite;
 use App\Enums\DataCite\ContributorType;
 use App\Enums\DataCite\DateType;
 use App\Enums\DataCite\RelatedIdentifierType;
+use App\Enums\DataCite\RelationType;
 use App\Enums\DataCite\ResourceTypeGeneral;
 use App\Faker\DataCite3Faker;
 use App\GeoJson\Feature\FeatureCollection;
@@ -229,12 +230,12 @@ class Datacite3MapperTest extends TestCase
 
         $this->assertEquals($dataPublication->relatedIdentifiers[0]->identifier, '10.21384/bar');
         $this->assertEquals($dataPublication->relatedIdentifiers[0]->type, RelatedIdentifierType::DOI);
-        $this->assertEquals($dataPublication->relatedIdentifiers[0]->relation_type, 'IsCitedBy');
+        $this->assertEquals($dataPublication->relatedIdentifiers[0]->relation_type, RelationType::IsCitedBy);
         $this->assertEquals($dataPublication->relatedIdentifiers[0]->resource_type_general, ResourceTypeGeneral::JournalArticle);
 
         $this->assertEquals($dataPublication->relatedIdentifiers[1]->metadata_scheme_uri, 'http://www.ddialliance.org/Specification/DDI-Lifecycle/3.1/XMLSchema/instance.xsd');
         $this->assertEquals($dataPublication->relatedIdentifiers[1]->metadata_scheme_type, 'XSD');
-        $this->assertEquals($dataPublication->relatedIdentifiers[1]->relation_type, 'HasMetadata');
+        $this->assertEquals($dataPublication->relatedIdentifiers[1]->relation_type, RelationType::HasMetadata);
         $this->assertEquals($dataPublication->relatedIdentifiers[1]->identifier, 'https://example.com/');
         $this->assertEquals($dataPublication->relatedIdentifiers[1]->type, RelatedIdentifierType::URL);
         $this->assertEquals($dataPublication->relatedIdentifiers[1]->metadata_scheme, 'DDI-L');

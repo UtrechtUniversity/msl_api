@@ -3,6 +3,7 @@
 namespace App\Models\DataPublication;
 
 use App\Enums\DataCite\RelatedIdentifierType;
+use App\Enums\DataCite\RelationType;
 use App\Enums\DataCite\ResourceTypeGeneral;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -27,6 +28,7 @@ class RelatedIdentifier extends Model
         return [
             'resource_type_general' => ResourceTypeGeneral::class,
             'type' => RelatedIdentifierType::class,
+            'relation_type' => RelationType::class,
         ];
     }
 

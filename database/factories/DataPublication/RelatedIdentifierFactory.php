@@ -15,7 +15,7 @@ class RelatedIdentifierFactory extends Factory
         return [
             'identifier' => $this->faker->word,
             'type' => $this->faker->randomElement(['DOI', 'Handle', 'URL']),
-            'relation_type' => $this->faker->optional(0.5, '')->word,
+            'relation_type' => $this->faker->randomElement(['Cites', 'IsCompiledBy', 'Requires']),
             'metadata_scheme' => $this->faker->optional(0.5, '')->word,
             'metadata_scheme_uri' => $this->faker->optional(0.5, '')->word,
             'metadata_scheme_type' => $this->faker->optional(0.5, '')->word,
