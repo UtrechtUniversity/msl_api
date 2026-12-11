@@ -15,7 +15,7 @@ class FundingReferenceFactory extends Factory
         return [
             'funder_name' => $this->faker->company,
             'funder_identifier' => $this->faker->optional(0.5, '')->randomNumber(5, true),
-            'funder_identifier_type' => $this->faker->optional(0.5, '')->word,
+            'funder_identifier_type' => $this->faker->optional(0.5, null)->randomElement(['ISNI', 'ROR', 'Other']),
             'scheme_uri' => $this->faker->optional(0.5, '')->url,
             'award_number' => $this->faker->optional(0.5, '')->randomNumber(5, true),
             'award_uri' => $this->faker->optional(0.5, '')->url,

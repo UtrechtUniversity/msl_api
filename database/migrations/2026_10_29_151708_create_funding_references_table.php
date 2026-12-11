@@ -12,7 +12,7 @@ return new class extends Migration {
             $table->unsignedBigInteger('data_publication_id');
             $table->string('funder_name', 500);
             $table->string('funder_identifier', 500);
-            $table->string('funder_identifier_type', 500);
+            $table->string('funder_identifier_type', 100)->nullable();
             $table->string('scheme_uri', 500);
             $table->string('award_number', 500);
             $table->string('award_uri', 500);

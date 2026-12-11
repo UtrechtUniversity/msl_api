@@ -5,6 +5,7 @@ namespace Feature\Mappers\DataPublicationImport\Datacite;
 use App\Enums\DataCite\ContributorType;
 use App\Enums\DataCite\DateType;
 use App\Enums\DataCite\DescriptionType;
+use App\Enums\DataCite\FunderIdentifierType;
 use App\Enums\DataCite\NameType;
 use App\Enums\DataCite\RelatedIdentifierType;
 use App\Enums\DataCite\RelationType;
@@ -289,7 +290,7 @@ class Datacite4MapperTest extends TestCase
 
         $this->assertEquals($dataPublication->fundingReferences[0]->funder_name, 'European Commission');
         $this->assertEquals($dataPublication->fundingReferences[0]->funder_identifier, 'https://doi.org/10.13039/501100000780');
-        $this->assertEquals($dataPublication->fundingReferences[0]->funder_identifier_type, 'Crossref Funder ID');
+        $this->assertEquals($dataPublication->fundingReferences[0]->funder_identifier_type, FunderIdentifierType::CrossrefFunderID);
         $this->assertEquals($dataPublication->fundingReferences[0]->scheme_uri, 'https://www.crossref.org/services/funder-registry/');
         $this->assertEquals($dataPublication->fundingReferences[0]->award_number, '282625');
         $this->assertEquals($dataPublication->fundingReferences[0]->award_uri, 'https://cordis.europa.eu/project/rcn/100180_en.html');
@@ -297,7 +298,7 @@ class Datacite4MapperTest extends TestCase
 
         $this->assertEquals($dataPublication->fundingReferences[1]->funder_name, 'European Commission');
         $this->assertEquals($dataPublication->fundingReferences[1]->funder_identifier, 'https://doi.org/10.13039/501100000780');
-        $this->assertEquals($dataPublication->fundingReferences[1]->funder_identifier_type, 'Crossref Funder ID');
+        $this->assertEquals($dataPublication->fundingReferences[1]->funder_identifier_type, FunderIdentifierType::CrossrefFunderID);
         $this->assertEquals($dataPublication->fundingReferences[1]->award_number, '284382');
         $this->assertEquals($dataPublication->fundingReferences[1]->award_uri, 'https://cordis.europa.eu/project/rcn/100603_en.html');
         $this->assertEquals($dataPublication->fundingReferences[1]->award_title, 'Institutionalizing global genetic-resource commons. Global Strategies for accessing and using essential public knowledge assets in the life sciences');
