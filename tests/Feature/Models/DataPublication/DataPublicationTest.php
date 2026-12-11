@@ -2,6 +2,7 @@
 
 namespace Models\DataPublication;
 
+use App\Enums\DataCite\ResourceTypeGeneral;
 use App\GeoJson\Feature\FeatureCollection;
 use App\Models\DataPublication\AlternateIdentifier;
 use App\Models\DataPublication\Contributor;
@@ -37,6 +38,17 @@ class DataPublicationTest extends TestCase
         );
 
         $this->assertInstanceOf(FeatureCollection::class, $dataPublication->feature_collection);
+    }
+
+    public function test_resource_type_general_cast()
+    {
+        $dataPublication = DataPublication::factory()->create(
+            [
+                'resource_type_general' => 'Award'
+            ]
+        );
+
+        $this->assertInstanceOf(ResourceTypeGeneral::class, $dataPublication->resource_type_general);
     }
 
     public function test_data_repository_relation()

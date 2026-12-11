@@ -4,6 +4,7 @@ namespace Feature\Mappers\DataPublicationImport\Datacite;
 
 use App\Enums\DataCite\ContributorType;
 use App\Enums\DataCite\DateType;
+use App\Enums\DataCite\ResourceTypeGeneral;
 use App\Faker\DataCite4Faker;
 use App\GeoJson\Feature\FeatureCollection;
 use App\GeoJson\Geometry\Point;
@@ -228,7 +229,7 @@ class Datacite4MapperTest extends TestCase
         $this->assertEquals($dataPublication->relatedIdentifiers[0]->identifier, '10.21384/bar');
         $this->assertEquals($dataPublication->relatedIdentifiers[0]->type, 'DOI');
         $this->assertEquals($dataPublication->relatedIdentifiers[0]->relation_type, 'IsCitedBy');
-        $this->assertEquals($dataPublication->relatedIdentifiers[0]->resource_type_general, 'JournalArticle');
+        $this->assertEquals($dataPublication->relatedIdentifiers[0]->resource_type_general, ResourceTypeGeneral::JournalArticle);
 
         $this->assertEquals($dataPublication->relatedIdentifiers[1]->metadata_scheme_uri, 'http://www.ddialliance.org/Specification/DDI-Lifecycle/3.1/XMLSchema/instance.xsd');
         $this->assertEquals($dataPublication->relatedIdentifiers[1]->metadata_scheme_type, 'XSD');
@@ -475,7 +476,7 @@ class Datacite4MapperTest extends TestCase
         $dataPublication = $mapper->mapResourceTypes($dataciteMetadata, $dataPublication);
 
         $this->assertEquals($dataPublication->resource_type, 'Census Data');
-        $this->assertEquals($dataPublication->resource_type_general, 'Dataset');
+        $this->assertEquals($dataPublication->resource_type_general, ResourceTypeGeneral::Dataset);
     }
 
     public function test_map_contributors()

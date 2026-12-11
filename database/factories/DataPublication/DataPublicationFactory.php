@@ -20,7 +20,7 @@ class DataPublicationFactory extends Factory
             'title_annotated' => $this->faker->sentence,
             'source_landing_page_url' => $this->faker->url,
             'resource_type' => $this->faker->optional(0.5,'')->word,
-            'resource_type_general' => $this->faker->optional(0.5,'')->word,
+            'resource_type_general' => $this->faker->randomElement(['Audiovisual', 'Journal', 'Poster']),
             'doi' => '10.' . $this->faker->randomNumber(5) . '/' . $this->faker->randomNumber(4) . '.' . $this->faker->word,
             'publication_year' => $this->faker->year,
             'language' => $this->faker->optional(0.5,'')->languageCode,

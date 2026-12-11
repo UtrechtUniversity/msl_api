@@ -3,6 +3,7 @@
 namespace App\Models\DataPublication;
 
 use App\Casts\FeatureCollectionCast;
+use App\Enums\DataCite\ResourceTypeGeneral;
 use App\Models\DataRepository;
 use App\Models\Keyword;
 use App\Models\SubDomain;
@@ -34,6 +35,7 @@ class DataPublication extends Model
     {
         return [
             'feature_collection' => FeatureCollectionCast::class,
+            'resource_type_general' => ResourceTypeGeneral::class,
         ];
     }
 

@@ -16,7 +16,7 @@ return new class extends Migration {
             $table->string('metadata_scheme', 500);
             $table->string('metadata_scheme_uri', 500);
             $table->string('metadata_scheme_type', 500);
-            $table->string('resource_type_general', 500);
+            $table->string('resource_type_general', 100)->nullable();
             $table->timestamps();
         });
     }

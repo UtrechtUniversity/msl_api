@@ -19,7 +19,7 @@ class RelatedIdentifierFactory extends Factory
             'metadata_scheme' => $this->faker->optional(0.5, '')->word,
             'metadata_scheme_uri' => $this->faker->optional(0.5, '')->word,
             'metadata_scheme_type' => $this->faker->optional(0.5, '')->word,
-            'resource_type_general' => $this->faker->optional(0.5, '')->word,
+            'resource_type_general' => $this->faker->randomElement(['Audiovisual', 'Journal', 'Poster']),
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
         ];

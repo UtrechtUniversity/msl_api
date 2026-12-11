@@ -285,7 +285,7 @@ class Datacite3Mapper implements MapperInterface
                     'metadata_scheme' => ($relatedIdentifier['relatedMetadataScheme'] ?? ''),
                     'metadata_scheme_uri' => ($relatedIdentifier['schemeUri'] ?? ''),
                     'metadata_scheme_type' => ($relatedIdentifier['schemeType'] ?? ''),
-                    'resource_type_general' => ($relatedIdentifier['resourceTypeGeneral'] ?? ''),
+                    'resource_type_general' => ($relatedIdentifier['resourceTypeGeneral'] ?? null),
                 ]);
             }
         }
