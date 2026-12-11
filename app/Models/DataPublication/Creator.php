@@ -2,6 +2,7 @@
 
 namespace App\Models\DataPublication;
 
+use App\Enums\DataCite\NameType;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -17,6 +18,13 @@ class Creator extends Model
         'last_name',
         'name_type',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'name_type' => NameType::class,
+        ];
+    }
 
     public function dataPublication(): BelongsTo
     {

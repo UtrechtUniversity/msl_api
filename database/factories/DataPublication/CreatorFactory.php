@@ -17,7 +17,7 @@ class CreatorFactory extends Factory
             'name' => $this->faker->name,
             'first_name' => $this->faker->firstName,
             'last_name' => $this->faker->lastName,
-            'name_type' => $this->faker->randomElement(['personal', 'organizational']),
+            'name_type' => $this->faker->randomElement(['Personal', 'Organizational']),
             'data_publication_id' => DataPublication::factory(),
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),

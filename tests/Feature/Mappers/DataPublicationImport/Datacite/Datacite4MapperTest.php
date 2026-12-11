@@ -5,6 +5,7 @@ namespace Feature\Mappers\DataPublicationImport\Datacite;
 use App\Enums\DataCite\ContributorType;
 use App\Enums\DataCite\DateType;
 use App\Enums\DataCite\DescriptionType;
+use App\Enums\DataCite\NameType;
 use App\Enums\DataCite\RelatedIdentifierType;
 use App\Enums\DataCite\RelationType;
 use App\Enums\DataCite\ResourceTypeGeneral;
@@ -429,7 +430,7 @@ class Datacite4MapperTest extends TestCase
         $this->assertEquals($dataPublication->creators[0]->name, 'Garcia, Sofia');
         $this->assertEquals($dataPublication->creators[0]->first_name, 'Sofia');
         $this->assertEquals($dataPublication->creators[0]->last_name, 'Garcia');
-        $this->assertEquals($dataPublication->creators[0]->name_type, 'Personal');
+        $this->assertEquals($dataPublication->creators[0]->name_type, NameType::Personal);
         $this->assertCount(2, $dataPublication->creators[0]->affiliations);
         $this->assertEquals($dataPublication->creators[0]->affiliations[0]->name, 'Arizona State University');
         $this->assertEquals($dataPublication->creators[0]->affiliations[0]->identifier, 'https://ror.org/03efmqc40');
@@ -442,7 +443,7 @@ class Datacite4MapperTest extends TestCase
         $this->assertEquals($dataPublication->creators[0]->nameIdentifiers[0]->uri, 'https://orcid.org');
 
         $this->assertEquals($dataPublication->creators[1]->name, 'California Digital Library');
-        $this->assertEquals($dataPublication->creators[1]->name_type, 'Organizational');
+        $this->assertEquals($dataPublication->creators[1]->name_type, NameType::Organizational);
         $this->assertCount(0, $dataPublication->creators[1]->affiliations);
         $this->assertCount(1, $dataPublication->creators[1]->nameIdentifiers);
         $this->assertEquals($dataPublication->creators[1]->nameIdentifiers[0]->identifier, 'https://ror.org/03yrm5c26');
@@ -535,7 +536,7 @@ class Datacite4MapperTest extends TestCase
         $this->assertEquals($dataPublication->contributors[0]->type, ContributorType::DataCollector);
         $this->assertEquals($dataPublication->contributors[0]->first_name, 'Sofia');
         $this->assertEquals($dataPublication->contributors[0]->last_name, 'Garcia');
-        $this->assertEquals($dataPublication->contributors[0]->name_type, 'Personal');
+        $this->assertEquals($dataPublication->contributors[0]->name_type, NameType::Personal);
         $this->assertCount(2, $dataPublication->contributors[0]->affiliations);
         $this->assertEquals($dataPublication->contributors[0]->affiliations[0]->name, 'Arizona State University');
         $this->assertEquals($dataPublication->contributors[0]->affiliations[0]->identifier, 'https://ror.org/03efmqc40');
@@ -549,7 +550,7 @@ class Datacite4MapperTest extends TestCase
 
         $this->assertEquals($dataPublication->contributors[1]->name, 'California Digital Library');
         $this->assertEquals($dataPublication->contributors[1]->type, ContributorType::HostingInstitution);
-        $this->assertEquals($dataPublication->contributors[1]->name_type, 'Organizational');
+        $this->assertEquals($dataPublication->contributors[1]->name_type, NameType::Organizational);
         $this->assertCount(0, $dataPublication->contributors[1]->affiliations);
         $this->assertCount(1, $dataPublication->contributors[1]->nameIdentifiers);
         $this->assertEquals($dataPublication->contributors[1]->nameIdentifiers[0]->identifier, 'https://ror.org/03yrm5c26');

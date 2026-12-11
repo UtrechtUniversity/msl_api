@@ -3,6 +3,7 @@
 namespace App\Models\DataPublication;
 
 use App\Enums\DataCite\ContributorType;
+use App\Enums\DataCite\NameType;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -24,6 +25,7 @@ class Contributor extends Model
     {
         return [
             'type' => ContributorType::class,
+            'name_type' => NameType::class,
         ];
     }
 
