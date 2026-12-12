@@ -16,6 +16,7 @@ class MappingService
     public function map(SourceDataset $sourceDataset, Importer $importer): DataPublication
     {
         $dataPublication = new DataPublication();
+
         $config = $importer->options;
 
         switch ($config['sourceDatasetProcessor']['type']) {
@@ -31,7 +32,9 @@ class MappingService
         // set general fields independent of mapping implementation
 
         // set owner organization for data publication
-        $dataPublication->owner_org = $importer->dataRepository->ckan_name;
+        //$dataPublication->owner_org = $importer->dataRepository->ckan_name;
+
+        $dataPublication->dataRepository()->associate($importer->dataRepository);
 
         /*
 

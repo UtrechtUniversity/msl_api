@@ -22,7 +22,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('keywords', function (Blueprint $table) {
-            $table->string('hyperlink');
+            $table->string('hyperlink')->default('');
         });
     }
 };

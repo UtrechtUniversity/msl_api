@@ -48,8 +48,9 @@ class ProcessSourceDataset implements ShouldQueue
             return;
         }
 
-        $dataPublication->applyCkanLimits();
+        //$dataPublication->applyCkanLimits();
 
+        /*
         $datasetCreate = DatasetCreate::create([
             'dataset_type' => $dataPublication::class,
             'dataset' => $dataPublication->toCkanArray(),
@@ -58,11 +59,18 @@ class ProcessSourceDataset implements ShouldQueue
             'response_body' => '',
         ]);
 
+
         if ($datasetCreate) {
             ProcessDatasetCreate::dispatch($datasetCreate);
 
             $this->sourceDataset->status = 'succes';
             $this->sourceDataset->save();
         }
+        */
+
+        $dataPublication->save();
+        $this->sourceDataset->status = 'succes';
+        $this->sourceDataset->save();
+
     }
 }

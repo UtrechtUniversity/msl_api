@@ -20,18 +20,25 @@ class Datacite4Mapper implements MapperInterface
         // start with the identifier to enable usage in logging/exceptions
         $dataPublication = $this->mapIdentifier($metadata, $dataPublication);
         $dataPublication = $this->mapTitles($metadata, $dataPublication);
+        $dataPublication = $this->mapPublicationYear($metadata, $dataPublication);
+        $dataPublication = $this->mapUrl($metadata, $dataPublication);
+        $dataPublication = $this->mapLanguage($metadata, $dataPublication);
+        $dataPublication = $this->mapPublishers($metadata, $dataPublication);
+        $dataPublication = $this->mapVersion($metadata, $dataPublication);
+
+        $dataPublication = $this->mapResourceTypes($metadata, $dataPublication);
+
+        $dataPublication->citation = '';
+
+        $dataPublication->save();
+
         $dataPublication = $this->mapDescriptions($metadata, $dataPublication);
         $dataPublication = $this->mapRights($metadata, $dataPublication);
-        $dataPublication = $this->mapPublicationYear($metadata, $dataPublication);
         $dataPublication = $this->mapAlternateIdentifiers($metadata, $dataPublication);
         $dataPublication = $this->mapRelatedIdentifiers($metadata, $dataPublication);
-        $dataPublication = $this->mapUrl($metadata, $dataPublication);
         $dataPublication = $this->mapFundingReferences($metadata, $dataPublication);
-        $dataPublication = $this->mapLanguage($metadata, $dataPublication);
         $dataPublication = $this->mapDates($metadata, $dataPublication);
-        $dataPublication = $this->mapPublishers($metadata, $dataPublication);
         $dataPublication = $this->mapCreators($metadata, $dataPublication);
-        $dataPublication = $this->mapVersion($metadata, $dataPublication);
         $dataPublication = $this->mapResourceTypes($metadata, $dataPublication);
         $dataPublication = $this->mapContributors($metadata, $dataPublication);
         $dataPublication = $this->mapSizes($metadata, $dataPublication);
@@ -193,7 +200,7 @@ class Datacite4Mapper implements MapperInterface
 
         // there MUST be at least one title, otherwise it is an exeption
         if ($titleSize > 0) {
-
+            $dataPublication->title_annotated = '';
             $titlesCandidates = [];
 
             // ///////////////  additional notes
@@ -403,7 +410,7 @@ class Datacite4Mapper implements MapperInterface
         if (count($dataciteCreators) > 0) {
             foreach ($dataciteCreators as $dataciteCreator) {
                 $creator = $dataPublication->creators()->create([
-                    'name' => $dataciteCreator['name'],
+                    'name' => $dataciteCreator['name'] ?? '',
                     'first_name' => $dataciteCreator['givenName'] ?? '',
                     'last_name' => $dataciteCreator['familyName'] ?? '',
                     'name_type' => $dataciteCreator['nameType'] ?? '',

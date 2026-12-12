@@ -192,6 +192,7 @@ class Datacite3Mapper implements MapperInterface
 
         // there MUST be at least one title, otherwise it is an exeption
         if ($titleSize > 0) {
+            $dataPublication->title_annotated = '';
 
             $titlesCandidates = [];
 
@@ -366,7 +367,7 @@ class Datacite3Mapper implements MapperInterface
         if (count($dataciteCreators) > 0) {
             foreach ($dataciteCreators as $dataciteCreator) {
                 $creator = $dataPublication->creators()->create([
-                    'name' => $dataciteCreator['name'],
+                    'name' => $dataciteCreator['name'] ?? '',
                     'first_name' => $dataciteCreator['givenName'] ?? '',
                     'last_name' => $dataciteCreator['familyName'] ?? '',
                     'name_type' => $dataciteCreator['nameType'] ?? '',

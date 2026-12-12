@@ -22,7 +22,7 @@ return new class extends Migration {
             $table->text('citation');
             $table->json('feature_collection')->nullable();
             $table->integer('surface_area')->default(0);
-            $table->unsignedBigInteger('data_repository_id');
+            $table->unsignedBigInteger('data_repository_id')->nullable();
             $table->timestamps();
         });
     }
