@@ -24,6 +24,13 @@ class MappingService
                 // extract metadata
                 $metadata = json_decode($sourceDataset->source_dataset, true);
 
+                // check if the doi already exists in the database and delete if so
+                $existingDataPublication = DataPublication::where('doi', $metadata['data']['id'])->first();
+
+                if ($existingDataPublication) {
+                    $existingDataPublication->delete();
+                }
+
                 $mapper = new DataciteMapper;
                 $dataPublication = $mapper->map($metadata, $dataPublication);
                 break;
