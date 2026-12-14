@@ -18,6 +18,10 @@ const SPATIAL_DRAW_ID = "spatial-draw" as const;
 const SPATIAL_REMOVE_ID = "spatial-remove" as const;
 
 const L = window.L;
+
+/**
+ * In this component, we add listeners for buttons about spatial filtering and manipulate their activity.
+ */
 export class MenuButtons {
     overlappingFilterButton: HTMLButtonElement;
     insideFilterButton: HTMLButtonElement;
@@ -31,7 +35,7 @@ export class MenuButtons {
         throwWhenCallBackNotInitialized;
     private onRemoveDrawing: () => Promise<void> | void =
         throwWhenCallBackNotInitialized;
-    private onSpatialFilter: (type: GeoFeatureResultSet) => void =
+    private onSpatialFilterSetting: (type: GeoFeatureResultSet) => void =
         throwWhenCallBackNotInitialized;
     constructor() {
         this.overlappingFilterButton = this.createButton({
@@ -59,7 +63,7 @@ export class MenuButtons {
             text: "Remove spatial filter",
             disabled: true,
         });
-        this.addListenersInButtons();
+        this.attachButtonListeners();
 
         this.root = this.createMenu();
 
@@ -72,17 +76,17 @@ export class MenuButtons {
         onEnableDrawing,
         onCompleteDrawing,
         onRemoveDrawing,
-        onSpatialFilter,
+        onSpatialFilterSetting,
     }: {
         onEnableDrawing: () => void;
         onCompleteDrawing: () => Promise<false | true> | void;
         onRemoveDrawing: () => Promise<void> | void;
-        onSpatialFilter: (type: GeoFeatureResultSet) => void;
+        onSpatialFilterSetting: (type: GeoFeatureResultSet) => void;
     }) {
         this.onEnableDrawing = onEnableDrawing;
         this.onCompleteDrawing = onCompleteDrawing;
         this.onRemoveDrawing = onRemoveDrawing;
-        this.onSpatialFilter = onSpatialFilter;
+        this.onSpatialFilterSetting = onSpatialFilterSetting;
     }
 
     private stopPropagation(element: HTMLElement) {
@@ -90,16 +94,16 @@ export class MenuButtons {
         L.DomEvent.disableScrollPropagation(element);
     }
     public reset() {
-        this.disableButtonForDrawing();
+        this.disableButtonsWhileDrawing();
     }
 
-    private addListenersInButtons() {
+    private attachButtonListeners() {
         this.overlappingFilterButton.addEventListener("click", () => {
-            this.makeActiveButton(OVERLAPPING);
+            this.makeButtonActive(OVERLAPPING);
         });
 
         this.insideFilterButton.addEventListener("click", () => {
-            this.makeActiveButton(INSIDE);
+            this.makeButtonActive(INSIDE);
         });
 
         // Add listeners to buttons
@@ -107,8 +111,8 @@ export class MenuButtons {
             this.drawingEnabled = !this.drawingEnabled;
             if (this.drawingEnabled) {
                 this.onEnableDrawing();
-                this.disableButtonForDrawing();
-                this.setDefaultActiveResultSetButton();
+                this.disableButtonsWhileDrawing();
+                this.setDefaultSpatialFilterSettingButton();
                 this.spatialDrawButton.innerText = "Stop spatial drawing";
             } else {
                 const isValidBoundingBox = await this.onCompleteDrawing();
@@ -119,7 +123,7 @@ export class MenuButtons {
 
         this.spatialRemoveButton.addEventListener("click", async () => {
             await this.onRemoveDrawing();
-            this.disableButtonForDrawing();
+            this.disableButtonsWhileDrawing();
         });
     }
     private createMenu(): HTMLElement {
@@ -223,12 +227,12 @@ export class MenuButtons {
         return wrapper;
     }
 
-    private setDefaultActiveResultSetButton() {
+    private setDefaultSpatialFilterSettingButton() {
         const activeResultSetTab = getDefaultResultSetTab();
-        this.makeActiveButton(activeResultSetTab);
+        this.makeButtonActive(activeResultSetTab);
     }
 
-    private disableButtonForDrawing(): void {
+    private disableButtonsWhileDrawing(): void {
         this.overlappingFilterButton.disabled = true;
         this.insideFilterButton.disabled = true;
         this.spatialRemoveButton.disabled = true;
@@ -239,15 +243,15 @@ export class MenuButtons {
         this.spatialRemoveButton.disabled = false;
     }
 
-    private makeActiveButton(buttonType: GeoFeatureResultSet): void {
+    private makeButtonActive(buttonType: GeoFeatureResultSet): void {
         if (buttonType === OVERLAPPING) {
             this.overlappingFilterButton.classList.add(ACTIVE);
             this.insideFilterButton.classList.remove(ACTIVE);
-            this.onSpatialFilter(OVERLAPPING);
+            this.onSpatialFilterSetting(OVERLAPPING);
             return;
         }
         this.overlappingFilterButton.classList.remove(ACTIVE);
         this.insideFilterButton.classList.add(ACTIVE);
-        this.onSpatialFilter(INSIDE);
+        this.onSpatialFilterSetting(INSIDE);
     }
 }

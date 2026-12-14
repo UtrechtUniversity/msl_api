@@ -43,7 +43,9 @@ type GroupedLayerMapping = GeoFeatureResultSetMapping<GroupedLayer>;
 type MarkerMapping = GeoFeatureResultSetMapping<FeatureGroup>;
 const southWest = L.latLng(LAT_LONG_RANGE.MIN.LAT, LAT_LONG_RANGE.MIN.LONG);
 const northEast = L.latLng(LAT_LONG_RANGE.MAX.LAT, LAT_LONG_RANGE.MAX.LONG);
-
+/**
+ * In this component, we include all functionality that is related to the leaflet map area.
+ */
 export class MapView {
     map: Map;
     // Drawing in map properties
@@ -70,7 +72,7 @@ export class MapView {
         "div",
         " leaflet-pane click-stopper-pane",
     );
-    private onFeatureHover: ({
+    private onFeatureHoverOn: ({
         doi,
         resultSet,
         scroll,
@@ -79,7 +81,7 @@ export class MapView {
         resultSet: GeoFeatureResultSet;
         scroll: true;
     }) => void = throwWhenCallBackNotInitialized;
-    private onFeatureOut: ({
+    private onFeatureHoverOut: ({
         doi,
         resultSet,
     }: {
@@ -93,14 +95,14 @@ export class MapView {
             maxBoundsViscosity: 1,
         });
         this.drawMap();
-        this.init();
+        this.attachMouseEventListeners();
     }
 
     public setHandlerfn({
-        onFeatureHover,
-        onFeatureOut,
+        onFeatureHoverOn: onFeatureHoverOn,
+        onFeatureHoverOut: onFeatureHoverOut,
     }: {
-        onFeatureHover: ({
+        onFeatureHoverOn: ({
             doi,
             resultSet,
             scroll,
@@ -109,7 +111,7 @@ export class MapView {
             resultSet: GeoFeatureResultSet;
             scroll: true;
         }) => void;
-        onFeatureOut: ({
+        onFeatureHoverOut: ({
             doi,
             resultSet,
         }: {
@@ -117,12 +119,8 @@ export class MapView {
             resultSet: GeoFeatureResultSet;
         }) => void;
     }) {
-        this.onFeatureHover = onFeatureHover;
-        this.onFeatureOut = onFeatureOut;
-    }
-
-    public init() {
-        this.mouseEventHandling();
+        this.onFeatureHoverOn = onFeatureHoverOn;
+        this.onFeatureHoverOut = onFeatureHoverOut;
     }
 
     public setDrawingEnable(drawingEnabled: boolean) {
@@ -159,7 +157,7 @@ export class MapView {
         });
     }
 
-    public async drawResponse(geoList: GeoFeatureDataPublications) {
+    public async drawDataPublications(geoList: GeoFeatureDataPublications) {
         for (const [_, resultSetInfo] of Object.entries(
             RESULT_SET_CONFIG,
         ) as Entries<typeof RESULT_SET_CONFIG>) {
@@ -167,7 +165,7 @@ export class MapView {
             this.addFeaturesInMarkers(geoList, {
                 resultSet: resultSetInfo.label,
             });
-            this.addClickListenerPerFeatureGroup({ resultSet });
+            this.attachClickListenerPerFeatureGroup({ resultSet });
         }
     }
 
@@ -192,7 +190,7 @@ export class MapView {
      * 3. use this gathered information to create an html list
      * 4. populate the pop up and add relevant interactions
      */
-    private addClickListenerPerFeatureGroup({
+    private attachClickListenerPerFeatureGroup({
         resultSet,
     }: {
         resultSet: GeoFeatureResultSet;
@@ -259,7 +257,7 @@ export class MapView {
                                     "highlight",
                                 );
 
-                                self.onFeatureHover({
+                                self.onFeatureHoverOn({
                                     doi,
                                     resultSet,
                                     scroll: true,
@@ -272,7 +270,7 @@ export class MapView {
                                 dataPublicationPopUpElement.classList.remove(
                                     "highlight",
                                 );
-                                self.onFeatureOut({ resultSet, doi });
+                                self.onFeatureHoverOut({ resultSet, doi });
                             },
                         );
                     }
@@ -300,12 +298,12 @@ export class MapView {
 
     public removeAllLayers(opts?: { except: "rectangle" }) {
         if (opts?.except !== "rectangle") {
-            this.removeExistingDrawnBoundingBox();
+            this.removeBoundingBox();
         }
         this.map.closePopup();
-        this.removeLayers();
+        this.removeMarkerLayers();
     }
-    public removeExistingDrawnBoundingBox(): void {
+    public removeBoundingBox(): void {
         if (this.rectangle) {
             this.map.removeLayer(this.rectangle);
             this.rectangle = null;
@@ -313,17 +311,16 @@ export class MapView {
         }
         return;
     }
-    public handleResultSetActivatedLayers(
-        activatedResultSetTab: GeoFeatureResultSet,
-    ) {
+
+    public setSpatialFilterSettingLayers(resultSet: GeoFeatureResultSet) {
         const deactivateResultSetTab =
-            activatedResultSetTab === OVERLAPPING ? INSIDE : OVERLAPPING;
-        this.map.addLayer(this.markers[activatedResultSetTab]);
+            resultSet === OVERLAPPING ? INSIDE : OVERLAPPING;
+        this.map.addLayer(this.markers[resultSet]);
         this.map.removeLayer(this.markers[deactivateResultSetTab]);
     }
-    public drawBoundingBox(): BoundingBox |undefined {
-        if (!this.drawingBounds) return ;
-        return this.drawingBoundsInMap();
+    public drawBoundingBox(): BoundingBox | undefined {
+        if (!this.drawingBounds) return;
+        return this.getBoundingBoxAsArray();
     }
 
     // We want to be able to pass information of the publication inside each feature of the geo collection
@@ -345,7 +342,7 @@ export class MapView {
 
             // When hover over a geo feature
             layer.on("mouseover", () => {
-                this.onFeatureHover({ doi, resultSet, scroll: true });
+                this.onFeatureHoverOn({ doi, resultSet, scroll: true });
             });
             layer.on("mouseout", () => {
                 this.setMarkersStyle({
@@ -353,11 +350,11 @@ export class MapView {
                     resultSet,
                     highlightOrReset: "reset",
                 });
-                this.onFeatureOut({ doi, resultSet });
+                this.onFeatureHoverOut({ doi, resultSet });
             });
         };
 
-    private mouseEventHandling() {
+    private attachMouseEventListeners() {
         let startPoint: LatLng | undefined = undefined;
         let drawing: boolean = false;
 
@@ -377,7 +374,7 @@ export class MapView {
             // Making sure that
             // previous rectangle information has been reset
             if (this.rectangle) {
-                this.removeExistingDrawnBoundingBox();
+                this.removeBoundingBox();
             }
 
             drawing = true;
@@ -443,7 +440,7 @@ export class MapView {
         });
     }
 
-    private drawingBoundsInMap(): BoundingBox {
+    private getBoundingBoxAsArray(): BoundingBox {
         assertNotNull(
             this.drawingBounds,
             "Bounds should not have been undefined. This is a bug.",
@@ -454,6 +451,7 @@ export class MapView {
 
         return boundingBox;
     }
+
     private restrictLatLng(latlng: LatLng) {
         const lat = Math.max(
             this.maxBounds.getSouth(),
@@ -475,10 +473,12 @@ export class MapView {
         }).addTo(this.map);
         this.resetMapView();
     }
+
     private resetMapView(): void {
         this.map.setView([51.505, -0.09], 4);
     }
-    private removeLayers(): void {
+
+    private removeMarkerLayers(): void {
         Object.values(this.markers).forEach((layer) => {
             this.map.removeLayer(layer);
         });
@@ -493,6 +493,7 @@ export class MapView {
             () => ({}),
         );
     }
+
     private setClickStopperPane({ enable }: { enable: boolean }): void {
         const mapPane = this.map.getPane("mapPane");
         assertNotUndefined(mapPane, `Map pane is not defined. This is a bug.`);
@@ -510,7 +511,7 @@ function assertIsPath(layer: Layer): asserts layer is Path {
             `Geofeature should be instance of a path, but it is not. This is a bug.`,
         );
 }
-// Helper
+
 /**
  * We are getting information of the datapublication
  * if point of click is inside the corresponding layer.
@@ -592,6 +593,7 @@ function pxToMeterRadius({
     return map.distance(map.unproject(point), map.getCenter());
 }
 
+// We only use this function in the current file.
 function getGeoFeatureResultSetMappingObj<T>(
     factory: () => T,
 ): GeoFeatureResultSetMapping<T> {
