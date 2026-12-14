@@ -20,7 +20,6 @@ class GfzDownloadHelperTest extends TestCase
 
         $mock = new MockHandler([
             new Response(200, [], $responseContentDownloadPage),
-            new Response(200, [], $responseContentDownloadPage),
         ]);
 
         $handler = HandlerStack::create($mock);
@@ -45,7 +44,6 @@ class GfzDownloadHelperTest extends TestCase
         $responseContentDownloadPage = file_get_contents(base_path('/tests/MockData/Gfz/filepage2.txt'));
 
         $mock = new MockHandler([
-            new Response(200, [], $responseContentDownloadPage),
             new Response(200, [], $responseContentDownloadPage),
         ]);
 
