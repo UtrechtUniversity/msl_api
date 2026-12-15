@@ -37,27 +37,12 @@ class ImportGFZExtraSeeder extends Seeder
                 'description' => 'import GFZ Potsdam data using datacite',
                 'type' => 'datacite',
                 'options' => [
-                    // 'importProcessor' => [
-                    //     'type' => 'oaiListing',
-                    //     'options' => [
-                    //         'oaiEndpoint' => 'https://dataservices.gfz.de/oai-pmh',
-                    //         'metadataPrefix' => 'oai_datacite',
-                    //         'setDefinition' => 'epos-msl',
-                    //     ],
-                    // ],
-                    // 'identifierProcessor' => [
-                    //     'type' => 'oaiToDataciteRetrieval',
-                    //     'options' => [
-                    //         'oaiEndpoint' => 'https://dataservices.gfz.de/oai-pmh',
-                    //         'metadataPrefix' => 'oai_datacite',
-                    //     ],
-                    // ],
                     'importProcessor' => [
                         'type' => 'dataciteQuery',
                         'options' => [
-                            'query' => 'NOT (relatedIdentifiers.relationType:IsPreviousVersionOf) AND types.resourceTypeGeneral:"Dataset" AND subjects.subject:"geochemistry"',
+                            'query' => 'NOT (relatedIdentifiers.relationType:IsPreviousVersionOf) AND types.resourceTypeGeneral:"Dataset" AND subjects.subject:"geochemistry" AND NOT subjects.subject:	"multi-scale laboratories"',
                             'prefix' => '10.5880',
-                            'pageSize' => 1,
+                            'pageSize' => 1000,
                         ],
                     ],
                     'identifierProcessor' => [
