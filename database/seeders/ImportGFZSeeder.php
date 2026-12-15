@@ -26,8 +26,6 @@ class ImportGFZSeeder extends Seeder
             ]
         );
 
-
-        
         Importer::updateOrCreate(
             [
                 'name' => 'GFZ importer',
