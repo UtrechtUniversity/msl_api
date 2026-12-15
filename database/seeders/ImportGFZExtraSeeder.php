@@ -34,7 +34,7 @@ class ImportGFZExtraSeeder extends Seeder
             ],
             [
                 'name' => 'GFZ Extra importer',
-                'description' => 'import GFZ Potsdam data using datacite',
+                'description' => 'import GFZ Potsdam data that do not include the msl tag using datacite',
                 'type' => 'datacite',
                 'options' => [
                     'importProcessor' => [
