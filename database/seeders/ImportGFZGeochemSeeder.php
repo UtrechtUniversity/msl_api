@@ -7,7 +7,7 @@ use App\Models\DataRepository;
 use App\Models\Importer;
 use Illuminate\Database\Seeder;
 
-class ImportGFZExtraSeeder extends Seeder
+class ImportGFZGeochemSeeder extends Seeder
 {
     /**
      * Run the database seeds.
@@ -30,17 +30,17 @@ class ImportGFZExtraSeeder extends Seeder
 
         Importer::updateOrCreate(
             [
-                'name' => 'GFZ Extra importer',
+                'name' => 'GFZ Geochemistry importer',
             ],
             [
-                'name' => 'GFZ Extra importer',
-                'description' => 'import GFZ Potsdam data that do not include the msl tag using datacite',
+                'name' => 'GFZ Geochemistry importer',
+                'description' => 'import GFZ Potsdam geochemistry data that do not include the msl tag using datacite',
                 'type' => 'datacite',
                 'options' => [
                     'importProcessor' => [
                         'type' => 'dataciteQuery',
                         'options' => [
-                            'query' => 'NOT (relatedIdentifiers.relationType:IsPreviousVersionOf) AND types.resourceTypeGeneral:"Dataset" AND subjects.subject:"geochemistry" AND NOT subjects.subject:	"multi-scale laboratories"',
+                            'query' => 'types.resourceTypeGeneral:"Dataset" AND subjects.subject:"geochemistry" AND NOT subjects.subject:	"multi-scale laboratories"',
                             'prefix' => '10.5880',
                             'pageSize' => 1000,
                         ],
