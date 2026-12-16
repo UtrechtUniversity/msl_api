@@ -15,6 +15,7 @@ class ImportingSeeder extends Seeder
     {
         $this->call([
             ImportGFZSeeder::class,
+            ImportGFZGeochemSeeder::class,
             ImportYodaSeeder::class,
             ImportCsicSeeder::class,
             Import4TUSeeder::class,
