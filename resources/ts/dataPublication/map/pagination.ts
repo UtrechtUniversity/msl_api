@@ -6,6 +6,9 @@ import {
 import type { Paginator } from "../../types/map/sharedBetweenComponents";
 import { LEFT_ARROW_ICON, RIGHT_ARROW_ICON } from "./icons";
 
+/**
+ * In this component, we handle pagination of result list. This is a separate component, to decrease complexity.
+ */
 export class Pagination {
     paginateElement: HTMLElement;
     paginator: Paginator | null = null;
@@ -17,7 +20,7 @@ export class Pagination {
         count: number;
         currentPage: number;
     } | null = null;
-    public onPageChange: (page: number) => void =
+    public onPageChange: (page: number) => Promise<void> | void =
         throwWhenCallBackNotInitialized;
     constructor() {
         const paginateElement = getElementByIdOrThrow("results-pagination");

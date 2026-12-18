@@ -63,7 +63,7 @@
                                                     <td>Options:</td>
                                                     <td>
                                                         @if (is_array($importer->options))
-                                                            <pre><code>{{ json_encode($importer->options, JSON_PRETTY_PRINT) }}</code></pre>
+                                                            <pre style='white-space: pre-wrap !important'><code>{{ json_encode($importer->options, JSON_PRETTY_PRINT) }}</code></pre>
                                                         @else
                                                             {{ $importer->options }}
                                                         @endif
