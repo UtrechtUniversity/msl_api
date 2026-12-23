@@ -12,6 +12,7 @@ This project uses queued jobs for several tasks like importing data publications
 ```
 php artisan horizon
 ```
+Horizon dashboard can be accessed through: https://epos-msl.ckan:18443/horizon
 
 In order to run the scheduler to gather horizon snapshots, you can run the following command:
 
